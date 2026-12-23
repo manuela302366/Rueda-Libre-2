@@ -1,0 +1,21 @@
+---Minireto 1---
+--- Instrucción 4: Análisis de la petición del documento (index.html) ---
+- URL completa: http://127.0.0.1:60652/index.html
+- Protocolo: http
+- Host: 127.0.0.1
+- Puerto: 60652
+- Ruta: /index.html
+- Método de la petición: GET
+- Código de estado: 200 OK
+
+
+--- Instrucción 5: Prueba de ruta inexistente (/promociones.html) ---
+- URL probada: http://127.0.0.1:60652/promociones.html
+- Respuesta del servidor: Cannot GET /promociones.html
+- Código de estado: 404 Not Found
+- Qué significa: El servidor no encontró el archivo o recurso solicitado en esa ruta (no existe en el proyecto).
+
+--- Instrucción 6: Rol de cada tecnología en Rueda Libre ---
+- HTML: Estructura el contenido y la jerarquía semántica del sitio (ejemplo: el título <h1>Rueda Libre</h1>, los párrafos, la tabla de tarifas y el menú de navegación).
+- CSS: Define la presentación visual, colores, tipografías y diseño responsive (ejemplo: aplicar la paleta de colores del proyecto y organizar las tarjetas en columnas con Flexbox/Grid).
+- JavaScript: Aporta interactividad y lógica dinámica (ejemplo: validar el formulario de reservas o calcular el valor estimado del alquiler según las horas).
