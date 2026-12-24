@@ -19,3 +19,16 @@
 - HTML: Estructura el contenido y la jerarquía semántica del sitio (ejemplo: el título <h1>Rueda Libre</h1>, los párrafos, la tabla de tarifas y el menú de navegación).
 - CSS: Define la presentación visual, colores, tipografías y diseño responsive (ejemplo: aplicar la paleta de colores del proyecto y organizar las tarjetas en columnas con Flexbox/Grid).
 - JavaScript: Aporta interactividad y lógica dinámica (ejemplo: validar el formulario de reservas o calcular el valor estimado del alquiler según las horas).
+
+---Minireto 4---
+--- Instrucción 6: Tabla de rutas relativas ---
+- index.html -> index.html -> index.html
+- index.html -> paginas/tarifas.html -> paginas/tarifas.html
+- index.html -> paginas/reservas.html -> paginas/reservas.html
+- paginas/tarifas.html -> index.html -> ../index.html
+- paginas/tarifas.html -> paginas/tarifas.html -> tarifas.html
+- paginas/tarifas.html -> paginas/reservas.html -> reservas.html
+- paginas/reservas.html -> index.html -> ../index.html
+- paginas/reservas.html -> paginas/tarifas.html -> tarifas.html
+- paginas/reservas.html -> paginas/reservas.html -> reservas.html
+- Enlaces "Reservar ahora": desde index.html -> paginas/reservas.html; desde paginas/tarifas.html -> reservas.html.
