@@ -118,3 +118,17 @@
 3. Número de documento (<input type="text">) y cantidad (<input type="number">):
    El campo de documento en text conserva formatos o ceros iniciales, mientras
    que cantidad en number asegura valores numéricos para el control de inventario.
+
+
+--- MiniReto 7 · Paso 3: Tabla de pruebas de validación nativa ---
+| Campo | Dato de prueba | Resultado esperado | Resultado obtenido |
+| --- | --- | --- | --- |
+| Nombre completo | hv | Bloquear envío (mín. 3 caracteres) | Bloqueó envío: "Aumenta la longitud del texto a 3 caracteres como mínimo (actualmente, el texto tiene 2 caracteres)." |
+| Número de documento | 20. | Bloquear envío (solo números, 6-10 dígitos) | Bloqueó envío: "Utiliza un formato que coincida con el solicitado. Ingresa entre 6 y 10 números, sin letras ni espacios." |
+| Correo electrónico | gfk | Bloquear envío (formato de correo) | Bloqueó envío: "Incluye un signo '@' en la dirección de correo electrónico. La dirección 'gfk' no incluye el signo '@'." |
+| Celular | 254 | Bloquear envío (10 dígitos, inicia por 3) | Bloqueó envío: "Utiliza un formato que coincida con el solicitado. Ingresa un celular de 10 dígitos que empiece por 3 (ej. 3001234567)." |
+| Fecha del alquiler | Vacío (dd/mm/aaaa) | Bloquear envío (obligatoria) | Bloqueó envío: "Completa este campo" |
+| Tipo de bicicleta | Sin seleccionar | Bloquear envío (obligatorio) | Bloqueó envío: "Selecciona una de estas opciones" |
+| Plan | Selecciona un plan | Bloquear envío (obligatorio) | Bloqueó envío: "Selecciona un elemento de la lista" |
+| Cantidad de bicicletas | 10 | Bloquear envío (máx. 6) | Bloqueó envío: "El valor debe ser inferior o igual a 6" |
+| Políticas de alquiler | Sin marcar | Bloquear envío (obligatorio) | Bloqueó envío: "Selecciona esta casilla de verificación si quieres continuar" |

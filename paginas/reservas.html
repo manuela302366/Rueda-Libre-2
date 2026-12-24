@@ -40,11 +40,12 @@
       <legend>Tus datos</legend>
 
         <label for="nombre">Nombre completo</label>
-        <input type="text"  id="nombre" name="nombre" required>
+        <input type="text"  id="nombre" name="nombre" minlength="3" required>
 
         
         <label for="documento">Número de documento</label>
-        <input type="text"  id="documento" name="documento" required>
+        <input type="text"  id="documento" name="documento" inputmode="numeric"
+      pattern="[0-9]{6,10}"  title="Ingresa entre 6 y 10 números, sin letras ni espacios." required>
 
         
         <label for="correo">Correo electrónico</label>
@@ -52,7 +53,8 @@
 
 
         <label for="Celular">Celular</label>
-        <input type="tel"  id="Celular" name="Celular" required>
+        <input type="tel"  id="Celular" name="Celular" inputmode="numeric"
+      pattern="3[0-9]{9}" title="Ingresa un celular de 10 dígitos que empiece por 3 (ej. 3001234567)."required>
 
     </fieldset>
 
@@ -61,7 +63,8 @@
      <legend>Tu alquiler</legend>
 
       <label for="fecha-alquiler">Fecha del alquiler</label>
-      <input type="date" id="fecha-alquiler" name="fecha_alquiler" required>
+      <input type="date" id="fecha-alquiler" name="fecha_alquiler" min="2026-11-01"
+      max="2026-12-31" required>
 
       <p>Tipo de bicicleta</p>
       <input type="radio" id="bici-urbana" name="tipo_bicicleta" value="urbana" required>
@@ -82,7 +85,7 @@
       </select>
 
       <label for="cantidad">Cantidad de bicicletas</label>
-      <input type="number" id="cantidad" name="cantidad" min="1" value="1" required >
+      <input type="number" id="cantidad" name="cantidad" min="1" max="6" value="1"  required >
 
       <label for="recorrido">Recorrido guiado</label>
       <select id="recorrido" name="recorrido">
@@ -93,7 +96,7 @@
       </select>
 
       <label for="comentarios">Comentarios</label>
-      <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+      <textarea id="comentarios" name="comentarios" rows="4" maxlength="300"></textarea>
 
     </fieldset>
      
