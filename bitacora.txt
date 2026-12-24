@@ -120,7 +120,7 @@
    que cantidad en number asegura valores numéricos para el control de inventario.
 
 
---- MiniReto 7 · Paso 3: Tabla de pruebas de validación nativa ---
+--- MiniReto 7 · Instrucción 3: Tabla de pruebas de validación nativa ---
 | Campo | Dato de prueba | Resultado esperado | Resultado obtenido |
 | --- | --- | --- | --- |
 | Nombre completo | hv | Bloquear envío (mín. 3 caracteres) | Bloqueó envío: "Aumenta la longitud del texto a 3 caracteres como mínimo (actualmente, el texto tiene 2 caracteres)." |
@@ -132,3 +132,37 @@
 | Plan | Selecciona un plan | Bloquear envío (obligatorio) | Bloqueó envío: "Selecciona un elemento de la lista" |
 | Cantidad de bicicletas | 10 | Bloquear envío (máx. 6) | Bloqueó envío: "El valor debe ser inferior o igual a 6" |
 | Políticas de alquiler | Sin marcar | Bloquear envío (obligatorio) | Bloqueó envío: "Selecciona esta casilla de verificación si quieres continuar" |
+
+
+--- MiniReto 8 ·instrucción 2: Auditoría de accesibilidad ---
+1. [index.html] Imagen "Recorridos guiados" con ruta ../img/ruta.webp (rota desde la raíz) -> Corregido a img/ruta.webp.
+2. [index.html] Cierre invertido (</section> antes de </article>) en "Taller básico" y </p> sobrante en <footer> -> Corregido el anidamiento y cierre de etiquetas.
+3. [index.html] Textos alt genéricos ("imagen de portada dos personas", "bicicleta", "ruta") -> Reemplazados por descripciones más claras del contexto.
+4. [tarifas.html] Salto de jerarquía de encabezados (<h2> a <h4> en recorridos e información adicional) -> Ajustados a <h3> para mantener el orden.
+5. [reservas.html] Inconsistencia de mayúsculas en celular (for/id/name="Celular") -> Normalizado a celular en minúsculas.
+6. [General] Verificación de idioma del documento -> Confirmado/ajustado <html lang="es"> en las páginas.
+
+
+--- MiniReto 8 · Paso 3 y 4: Contraste de paleta y mapa de uso de color ---
+| Combinación                    | Foreground / Background | Ratio  | WCAG AA (normal / grande) | Clasificación |
+| ---                            | ---                     | ---    | ---                       | --- |
+| Blanco sobre Verde Ruta        | #FFFFFF / #1E7A4F | 5.31:1  | Pass / Pass               | Apta para texto normal |
+| Blanco sobre Naranja Pedal     | #FFFFFF / #F39A2B | 2.21:1  | Fail / Fail               | No apta |
+| Azul Noche sobre Naranja Pedal | #14213D / #F39A2B | 7.2:1   | Pass / Pass               | Apta para texto normal |
+| Azul Noche sobre Crema         | #14213D / #FAF6EF | 14.82:1 | Pass / Pass               | Apta para texto normal |
+| Gris Asfalto sobre Crema       | #5B6470 / #FAF6EF | 5.56:1  | Pass / Pass               | Apta para texto normal |
+| Verde Ruta sobre Crema         | #1E7A4F / #FAF6EF | 4.93:1  | Pass / Pass               | Apta para texto normal |
+| Naranja Pedal sobre Crema      | #F39A2B / #FAF6EF | 2.05:1  | Fail / Fail               | No apta |
+| Blanco sobre Azul Noche        | #FFFFFF / #14213D | 15.97:1 | Pass / Pass               | Apta para texto normal |
+
+Mapa de uso de color (Rueda Libre):
+- Fondo general de páginas y secciones: Crema (#FAF6EF).
+- Encabezado, pie de página o bloques oscuros: Azul Noche (#14213D) con texto Blanco (#FFFFFF, 15.97:1).
+- Texto principal, títulos y etiquetas sobre fondo claro: Azul Noche (#14213D) sobre Crema (#FAF6EF, 14.82:1).
+- Texto secundario y metadatos: Gris Asfalto (#5B6470) sobre Crema (#FAF6EF, 5.56:1).
+- Botones principales: Fondo Verde Ruta (#1E7A4F) con texto Blanco (#FFFFFF, 5.31:1).
+- Enlaces destacados sobre fondo claro: Verde Ruta (#1E7A4F) sobre Crema (#FAF6EF, 4.93:1).
+- Destacados / botones secundarios (ajuste WCAG): Usar fondo Naranja Pedal (#F39A2B) con texto Azul Noche (#14213D, 7.2:1). Evitar texto blanco sobre Naranja Pedal (2.21:1) y texto Naranja Pedal sobre Crema (2.05:1); reservar Naranja Pedal solo para bordes, insignias o acentos decorativos.
+
+---instrucción 7---
+URL GitHub Pages (v0.2): https://manuela302366.github.io/Rueda-Libre-2/
