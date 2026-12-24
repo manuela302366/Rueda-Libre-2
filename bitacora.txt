@@ -105,3 +105,16 @@
 - paginas/tarifas.html: 0 <div>, 0 <span>.
 - paginas/reservas.html: 0 <div>, 0 <span>.
 - Justificación: No se requirió conservar ninguno porque toda la estructura encaja en etiquetas semánticas. 
+
+--- MiniReto 6 · Instrucción 3: Justificación de controles del formulario ---
+1. Tipo de bicicleta (<input type="radio"> con mismo name="tipo_bicicleta"):
+   Al haber solo tres opciones excluyentes (urbana, montaña o eléctrica), un grupo
+   de radio obliga a elegir una sola y evita errores de escritura en el envío.
+
+2. Plan y recorrido guiado (<select> + <option>):
+   Limitan las respuestas a las tarifas y rutas reales de Rueda Libre, reduciendo
+   reservas incompletas o inválidas que antes llegaban por WhatsApp.
+
+3. Número de documento (<input type="text">) y cantidad (<input type="number">):
+   El campo de documento en text conserva formatos o ceros iniciales, mientras
+   que cantidad en number asegura valores numéricos para el control de inventario.
