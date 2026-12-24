@@ -32,3 +32,76 @@
 - paginas/reservas.html -> paginas/tarifas.html -> tarifas.html
 - paginas/reservas.html -> paginas/reservas.html -> reservas.html
 - Enlaces "Reservar ahora": desde index.html -> paginas/reservas.html; desde paginas/tarifas.html -> reservas.html.
+
+---Minireto 5---
+--- Instrucción 1: Esquema de regiones semánticas (Rueda Libre v0.2) ---
+
+1. index.html
+├── [header] Encabezado
+│   ├── h1: Rueda Libre
+│   └── [nav] Navegación principal (aria-label="Menú principal")
+│       └── Inicio | Tarifas y rutas | Reservas
+│
+├── [main] Contenido principal (único)
+│   ├── [section] Portada / bienvenida 
+│   │   └── Introducción, enlace #encuentranos, img/portada.webp, Reservar ahora
+│   ├── [section#quienes-somos] Sección
+│   │   └── h2: ¿Quiénes somos? + párrafo
+│   ├── [section#servicios] Sección
+│   │   ├── h2: Nuestros servicios
+│   │   ├── [article] (a convertir) Alquiler de bicicletas (h3 + img + p)
+│   │   ├── [article] (a convertir) Recorridos guiados (h3 + img + p + enlace)
+│   │   └── [article] (a convertir) Taller básico (h3 + p)
+│   ├── [section#como-alquilar] Sección
+│   │   └── h2: ¿Cómo alquilar? + Pasos (ol) + Beneficios (ul)
+│   └── [section#encuentranos] Sección
+│       └── h2: Encuéntranos + mapa + mailto
+│
+└── [footer] Pie de página
+    └── Rueda Libre, enlace mailto y 2026
+
+
+--- paginas/tarifas.html---
+├── [header] Encabezado
+│   ├── Imagen de portada/logo (portada.webp)
+│   ├── h1: Tarifas de Rueda Libre
+│   └── [nav] Navegación principal (falta aria-label="Menú principal")
+│       └── Inicio | Tarifas y rutas | Reservas
+│
+├── [main] Contenido principal (único)
+│   ├── [section#alquiler] Sección
+│   │   └── h2: Alquiler de bicicletas + tabla de tarifas por tipo
+│   ├── [section#recorridos] Sección
+│   │   └── h2: Recorridos guiados + tabla de recorridos + enlace "Reservar ahora"
+│   └── [section#informacion-adicional] Sección (a ajustar con [aside])
+│       ├── h2: Información importante + notas de casco/candado y horarios
+│       └── [aside] (a extraer) h3: Qué llevar + lista (ropa, agua, protector, documento)
+│
+├── [aside] Contenido complementario
+│   └── (Hoy está dentro de #informacion-adicional; conviene sacar la lista "Qué llevar" a un <aside>)
+│
+└── [footer] Pie de página
+    └── Rueda Libre, enlace mailto y 2026
+
+--- paginas/reservas.html---
+├── [header] Encabezado
+│   ├── h1: Reserva tu bicicleta
+│   └── [nav] Navegación principal (falta aria-label="Menú principal")
+│       └── Inicio | Tarifas y rutas | Reservas
+│
+├── [main] Contenido principal (único)
+│   └── [section#contacto-reservas] Sección
+│       ├── h2: Contacto y atención + correo mailto
+│       └── [aside] (a extraer) h3: Horario de atención + lista de definición (<dl>)
+│
+├── [aside] Contenido complementario
+│   └── (Hoy está dentro de #contacto-reservas; conviene sacar el horario de atención a un <aside>)
+│
+└── [footer] Pie de página
+    └── Rueda Libre, enlace mailto y 2026
+
+    --- Instrucción 5: Auditoría de div y span ---
+- index.html: 0 <div>, 0 <span>.
+- paginas/tarifas.html: 0 <div>, 0 <span>.
+- paginas/reservas.html: 0 <div>, 0 <span>.
+- Justificación: No se requirió conservar ninguno porque toda la estructura encaja en etiquetas semánticas. 
