@@ -179,3 +179,23 @@ MiniReto 10 - Paso 2 (Diagnóstico de especificidad en DevTools)
 - Causa del conflicto: un selector con ID (#menu a) supera a una clase (.activo) en la cascada/especificidad, aunque .activo esté declarado después en css/styles.css.
 - Observación de verificación: en la captura actual falta agregar class="activo" al enlace de la página activa para evidenciar su declaración tachada en Styles.
 
+## MiniReto 11 · Modelo de caja y unidades relativas (Rueda Libre)
+
+- **Fecha:** 2026-12-26
+- **Archivos modificados:** `css/styles.css` (y verificación en `index.html`, `paginas/tarifas.html`, `paginas/reservas.html`)
+- **Cambios aplicados:**
+  - `box-sizing: border-box` global (`*`, `*::before`, `*::after`) para incluir relleno y borde dentro del cálculo de caja.
+  - Contenedor principal (`main`) con ancho máximo en `rem`, centrado con márgenes automáticos, y portada con altura mínima en `vh`.
+  - Tarjetas de servicios (`#servicios article`) con fondo blanco, `padding`, borde de `1px`, esquinas redondeadas, separación inferior y `img` al `100%` de ancho (`height: auto`).
+  - Tablas (`table`, `th`, `td`, `thead th`, `tbody tr:nth-child(even)`) con `border-collapse: collapse`, relleno, bordes de `1px`, encabezados con contraste de marca y filas alternas.
+  - Formulario (`fieldset`, `form label`, controles y botón) con etiquetas encima, campos a todo el ancho (excluyendo `radio`/`checkbox`) y botón con relleno cómodo.
+  - Menú (`#menu`, `#menu li`) sin viñetas y en fila con `display: inline-block`.
+
+### Medición en DevTools (Computed) — `<article>` en `#servicios`
+- **Con `box-sizing: border-box`:** contenido `444 × 602.438 px`, `padding: 24px`, `border: 1px`, `margin-bottom: 24px`.
+- **Con `box-sizing: content-box` (prueba en Styles):** contenido `444 × 602.438 px`, `padding: 24px`, `border: 1px`, `margin-bottom: 24px`.
+- **Observación:** en esta prueba no hubo cambio numérico visible porque el `<article>` no tiene un `width` fijo declarado (hereda/calcula el ancho disponible del contenedor). Con un ancho fijo, `content-box` sumaría `padding` y `border` por fuera del ancho base.
+
+### Decisiones y pendientes
+- Se dejó las tarjetas en una columna por ahora (pendiente pasar a 3 columnas en escritorio y 1 en móvil en Semana 2 con Flexbox/Grid y media queries).
+- **Commit / Push:** pendiente o realizado para cerrar MiniReto 11 antes de iniciar MiniReto 12.

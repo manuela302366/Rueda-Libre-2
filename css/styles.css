@@ -17,6 +17,15 @@
   --espacio-lg: 3rem;
 }
 
+
+/* Modelo de caja predecible para todo el sitio */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
 body {
   font-family: var(--fuente-texto);
   color: var(--color-azul-noche);
@@ -27,6 +36,150 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--fuente-titulos);
   font-weight: 700;
 }
+
+
+/* Contenedor principal centrado */
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--espacio-md);
+}
+   
+/* Portada de inicio con altura mínima relativa al viewport */
+
+.portada {
+  min-height: 75vh;
+  padding-block: var(--espacio-lg);
+}
+
+
+/* Tarjetas de servicios en inicio */
+#servicios article {
+  background-color: var(--color-blanco);
+  padding: var(--espacio-md);
+  border: 1px solid var(--color-gris-asfalto);
+  border-radius: 0.75rem;
+  margin-bottom: var(--espacio-md);
+}
+
+#servicios article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin-bottom: var(--espacio-sm);
+}
+
+
+/* Tablas de tarifas y recorridos */
+/* Ocupa todo el ancho disponible, une bordes dobles y separa de otros bloques */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-blanco);
+  margin-block: var(--espacio-md);
+}
+
+/* Relleno cómodo, borde fino de 1px (único uso de px) y alineación legible */
+th,
+td {
+  padding: var(--espacio-sm);
+  border: 1px solid var(--color-gris-asfalto);
+  text-align: left;
+}
+
+/* Cabecera con color de marca y alto contraste para distinguir columnas */
+thead th {
+  background-color: var(--color-azul-noche);
+  color: var(--color-blanco);
+  font-family: var(--fuente-titulos);
+}
+
+/* Filas alternas suaves para no perder la vista al leer precios de izquierda a derecha */
+tbody tr:nth-child(even) {
+  background-color: var(--color-crema);
+}
+
+
+/* ==========================================================================
+   PASO 5 · FORMULARIO (paginas/reservas.html)
+   Objetivo: etiquetas arriba, campos a todo el ancho, grupos separados y botón cómodo.
+   ========================================================================== */
+
+/* Separa cada fieldset/bloque del formulario usando la escala en rem */
+fieldset {
+  border: 1px solid var(--color-gris-asfalto);
+  border-radius: 0.5rem;
+  padding: var(--espacio-md);
+  margin-bottom: var(--espacio-md);
+}
+
+/* Cada etiqueta se ubica sobre su campo y toma aire inferior */
+form label {
+  display: block;
+  font-weight: 600;
+  margin-top: var(--espacio-sm);
+  margin-bottom: 0.35rem;
+}
+
+/* Campos de texto, fecha, selección y área ocupan todo el ancho disponible */
+form input:not([type="radio"]):not([type="checkbox"]),
+form select,
+form textarea {
+  display: block;
+  width: 100%;
+  padding: var(--espacio-sm);
+  border: 1px solid var(--color-gris-asfalto);
+  border-radius: 0.4rem;
+  background-color: var(--color-blanco);
+}
+
+/* Evita que radio buttons o checkboxes se estiren al 100% */
+form input[type="radio"],
+form input[type="checkbox"] {
+  width: auto;
+  margin-right: 0.35rem;
+}
+
+/* Botón de envío con relleno generoso y separación superior */
+form button[type="submit"],
+form input[type="submit"] {
+  margin-top: var(--espacio-md);
+  padding: var(--espacio-sm) var(--espacio-md);
+  border: 1px solid var(--color-verde-ruta);
+  border-radius: 0.5rem;
+  background-color: var(--color-verde-ruta);
+  color: var(--color-blanco);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* ==========================================================================
+   PASO 6 · MENÚ EN FILA (header / nav en las tres páginas)
+   ========================================================================== */
+
+#menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#menu li {
+  display: inline-block;
+  margin-right: var(--espacio-md);
+}
+
+#menu li:last-child {
+  margin-right: 0;
+}
+
+/* Enlaces del menú */
+#menu a {
+  color: var(--color-gris-asfalto);
+  ...
+}
+
 
 /* Enlaces del menú */
 #menu a {
