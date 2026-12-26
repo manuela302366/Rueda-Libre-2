@@ -9,12 +9,18 @@
     />
 
     <title>Reservas | Rueda Libre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-
     <header>
-     <h1>Rueda Libre</h1>
-  <nav aria-label="Menú principal">
+      <h1>Rueda Libre</h1>
+      <nav aria-label="Menú principal">
         <ul>
           <li><a href="../index.html">Inicio</a></li>
           <li><a href="tarifas.html">Tarifas y rutas</a></li>
@@ -25,96 +31,152 @@
 
     <main>
       <section id="contacto-reservas">
-         <h2>Reserva tu bicicleta</h2>
-       
-        <p>Escríbenos a <a href="mailto:hola@ruedalibre.example">hola@ruedalibre.example</a> para coordinar tu reserva.</p>
-     </section>
+        <h2>Reserva tu bicicleta</h2>
 
+        <p>
+          Escríbenos a
+          <a href="mailto:hola@ruedalibre.example">hola@ruedalibre.example</a>
+          para coordinar tu reserva.
+        </p>
+      </section>
 
-  <section id="formulario-reserva">
-    <h3>Formulario de reserva</h3>
+      <section id="formulario-reserva">
+        <h3>Formulario de reserva</h3>
 
-  <form action="#" method="post">
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Tus datos</legend>
 
-    <fieldset>
-      <legend>Tus datos</legend>
+            <label for="nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              minlength="3"
+              required
+            />
 
-        <label for="nombre">Nombre completo</label>
-        <input type="text"  id="nombre" name="nombre" minlength="3"required>
+            <label for="documento">Número de documento</label>
+            <input
+              type="text"
+              id="documento"
+              name="documento"
+              inputmode="numeric"
+              pattern="[0-9]{6,10}"
+              title="Ingresa entre 6 y 10 números, sin letras ni espacios."
+              required
+            />
 
-        
-        <label for="documento">Número de documento</label>
-        <input type="text"  id="documento" name="documento" inputmode="numeric"
-      pattern="[0-9]{6,10}"  title="Ingresa entre 6 y 10 números, sin letras ni espacios."required>
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" required />
 
-        
-        <label for="correo">Correo electrónico</label>
-        <input type="email"  id="correo" name="correo" required>
+            <label for="celular">Celular</label>
+            <input
+              type="tel"
+              id="celular"
+              name="celular"
+              inputmode="numeric"
+              pattern="3[0-9]{9}"
+              title="Ingresa un celular de 10 dígitos que empiece por 3 (ej. 3001234567)."
+              required
+            />
+          </fieldset>
 
+          <fieldset>
+            <legend>Tu alquiler</legend>
 
-        <label for="celular">Celular</label>
-        <input type="tel"  id="celular" name="celular" inputmode="numeric"
-      pattern="3[0-9]{9}" title="Ingresa un celular de 10 dígitos que empiece por 3 (ej. 3001234567)."required>
+            <label for="fecha-alquiler">Fecha del alquiler</label>
+            <input
+              type="date"
+              id="fecha-alquiler"
+              name="fecha_alquiler"
+              min="2026-11-01"
+              max="2026-12-31"
+              required
+            />
 
-    </fieldset>
+            <p>Tipo de bicicleta</p>
+            <input
+              type="radio"
+              id="bici-urbana"
+              name="tipo_bicicleta"
+              value="urbana"
+              required
+            />
+            <label for="bici-urbana">Urbana</label>
 
- 
-   <fieldset>
-     <legend>Tu alquiler</legend>
+            <input
+              type="radio"
+              id="bici-montana"
+              name="tipo_bicicleta"
+              value="montana"
+            />
+            <label for="bici-montana">Montaña</label>
 
-      <label for="fecha-alquiler">Fecha del alquiler</label>
-      <input type="date" id="fecha-alquiler" name="fecha_alquiler" min="2026-11-01"
-      max="2026-12-31" required>
+            <input
+              type="radio"
+              id="bici-electrica"
+              name="tipo_bicicleta"
+              value="electrica"
+            />
+            <label for="bici-electrica">Eléctrica</label>
 
-      <p>Tipo de bicicleta</p>
-      <input type="radio" id="bici-urbana" name="tipo_bicicleta" value="urbana" required>
-      <label for="bici-urbana">Urbana</label>
+            <label for="plan">Plan</label>
+            <select id="plan" name="plan" required>
+              <option value="">Selecciona un plan</option>
+              <option value="1-hora">1 hora</option>
+              <option value="medio-dia">Medio día (4 h)</option>
+              <option value="dia-completo">Día completo</option>
+            </select>
 
-      <input type="radio" id="bici-montana" name="tipo_bicicleta" value="montana">
-      <label for="bici-montana">Montaña</label>
+            <label for="cantidad">Cantidad de bicicletas</label>
+            <input
+              type="number"
+              id="cantidad"
+              name="cantidad"
+              min="1"
+              max="6"
+              value="1"
+              required
+            />
 
-      <input type="radio" id="bici-electrica" name="tipo_bicicleta" value="electrica">
-      <label for="bici-electrica">Eléctrica</label>
+            <label for="recorrido">Recorrido guiado</label>
+            <select id="recorrido" name="recorrido">
+              <option value="ninguno">Ninguno</option>
+              <option value="rio-y-parques">Río y Parques</option>
+              <option value="sabores-de-barrio">Sabores de Barrio</option>
+              <option value="reto-las-palmas">Reto Las Palmas</option>
+            </select>
 
-      <label for="plan">Plan</label>
-      <select id="plan" name="plan" required>
-        <option value="">Selecciona un plan</option>
-        <option value="1-hora">1 hora</option>
-        <option value="medio-dia">Medio día (4 h)</option>
-        <option value="dia-completo">Día completo</option>
-      </select>
+            <label for="comentarios">Comentarios</label>
+            <textarea
+              id="comentarios"
+              name="comentarios"
+              rows="4"
+              maxlength="300"
+            ></textarea>
+          </fieldset>
 
-      <label for="cantidad">Cantidad de bicicletas</label>
-      <input type="number" id="cantidad" name="cantidad" min="1" max="6" value="1"  required >
+          <fieldset>
+            <legend>Confirmación</legend>
 
-      <label for="recorrido">Recorrido guiado</label>
-      <select id="recorrido" name="recorrido">
-        <option value="ninguno">Ninguno</option>
-        <option value="rio-y-parques">Río y Parques</option>
-        <option value="sabores-de-barrio">Sabores de Barrio</option>
-        <option value="reto-las-palmas">Reto Las Palmas</option>
-      </select>
+            <input
+              type="checkbox"
+              id="politicas"
+              name="acepta_politicas"
+              required
+            />
+            <label for="politicas"
+              >Acepto las políticas de alquiler de Rueda Libre</label
+            >
+          </fieldset>
 
-      <label for="comentarios">Comentarios</label>
-      <textarea id="comentarios" name="comentarios" rows="4" maxlength="300"></textarea>
+          <!-- botón de envío de formulario -->
+          <button type="submit">Enviar reserva</button>
+        </form>
+      </section>
 
-    </fieldset>
-     
-
-     <fieldset>
-         <legend>Confirmación</legend>
-
-         <input type="checkbox" id="politicas" name="acepta_politicas" required>
-      <label for="politicas">Acepto las políticas de alquiler de Rueda Libre</label>
-    </fieldset>
-
-<!-- botón de envío de formulario -->
-<button type="submit">Enviar reserva</button>
-  </form>
-</section>
-
-    
-     <aside aria-label="Horario de atención">
+      <aside aria-label="Horario de atención">
         <h3>Horario de atención</h3>
         <dl>
           <dt>Lunes a viernes</dt>
@@ -123,14 +185,15 @@
           <dt>Sábados, domingos y festivos</dt>
           <dd>6:00 a. m. a 2:00 p. m.</dd>
         </dl>
-   </aside>
+      </aside>
     </main>
 
-   <footer>
-  <p>Rueda Libre</p>
-  <p>
-    <a href="mailto:hola@ruedalibre.example">hola@ruedalibre.example</a> · 2026
-  </p>
-</footer>
+    <footer>
+      <p>Rueda Libre</p>
+      <p>
+        <a href="mailto:hola@ruedalibre.example">hola@ruedalibre.example</a> ·
+        2026
+      </p>
+    </footer>
   </body>
 </html>

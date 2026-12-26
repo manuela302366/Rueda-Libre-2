@@ -166,3 +166,9 @@ Mapa de uso de color (Rueda Libre):
 
 ---instrucción 7---
 URL GitHub Pages (v0.2): https://manuela302366.github.io/Rueda-Libre-2/
+
+---Minireto 9 . Paso 7 - Comprobación de herencia en DevTools (Styles y Computed)
+- Elemento inspeccionado: <p> dentro de <main> en index.html.
+- Propiedad que SÍ se hereda: color (rgb(20, 33, 61) / --color-azul-noche) y font-family ("Open Sans", system-ui, -apple-system, sans-serif) heredadas desde body.
+- Propiedad que NO se hereda: background-color (no se hereda el fondo crema de body; el párrafo mantiene fondo transparente/propio).
+

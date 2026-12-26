@@ -1,0 +1,29 @@
+:root {
+  /* Paleta de marca (5 colores + apoyo neutro) */
+  --color-verde-ruta: #1e7a4f;
+  --color-naranja-pedal: #f39a2b;
+  --color-azul-noche: #14213d;
+  --color-crema: #faf6ef;
+  --color-gris-asfalto: #5b6470;
+  --color-blanco: #ffffff;
+
+  /* Tipografías con respaldo */
+  --fuente-titulos: "Montserrat", system-ui, -apple-system, sans-serif;
+  --fuente-texto: "Open Sans", system-ui, -apple-system, sans-serif;
+
+  /* Escala de espaciado en rem */
+  --espacio-sm: 0.75rem;
+  --espacio-md: 1.5rem;
+  --espacio-lg: 3rem;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  color: var(--color-azul-noche);
+  background-color: var(--color-crema);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+}
