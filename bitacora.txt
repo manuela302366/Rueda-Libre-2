@@ -172,3 +172,10 @@ URL GitHub Pages (v0.2): https://manuela302366.github.io/Rueda-Libre-2/
 - Propiedad que SÍ se hereda: color (rgb(20, 33, 61) / --color-azul-noche) y font-family ("Open Sans", system-ui, -apple-system, sans-serif) heredadas desde body.
 - Propiedad que NO se hereda: background-color (no se hereda el fondo crema de body; el párrafo mantiene fondo transparente/propio).
 
+MiniReto 10 - Paso 2 (Diagnóstico de especificidad en DevTools)
+- Elemento inspeccionado: <a href="../index.html">Inicio</a> dentro de <ul id="menu">.
+- Selector #menu a: especificidad (0, 1, 0, 1) -> 1 ID (#menu) + 1 elemento (a). Aplica color: var(--color-gris-asfalto) -> rgb(91, 100, 112).
+- Selector .activo: especificidad (0, 0, 1, 0) -> 1 clase (.activo). Pierde frente a #menu a por tener menor especificidad.
+- Causa del conflicto: un selector con ID (#menu a) supera a una clase (.activo) en la cascada/especificidad, aunque .activo esté declarado después en css/styles.css.
+- Observación de verificación: en la captura actual falta agregar class="activo" al enlace de la página activa para evidenciar su declaración tachada en Styles.
+

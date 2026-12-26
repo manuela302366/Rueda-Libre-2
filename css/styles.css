@@ -27,3 +27,70 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--fuente-titulos);
   font-weight: 700;
 }
+
+/* Enlaces del menú */
+#menu a {
+  color: var(--color-gris-asfalto);
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+#menu a.activo {
+  color: var(--color-verde-ruta);
+  font-weight: 600;
+}
+
+/* Estados claros para mouse y teclado */
+#menu a:hover {
+  color: var(--color-azul-noche);
+  text-decoration: underline;
+}
+
+#menu a:focus-visible,
+#menu a:focus {
+  outline: 2px solid var(--color-naranja-pedal);
+  outline-offset: 2px;
+  color: var(--color-azul-noche);
+}
+
+/* Botón CTA para enlaces de reserva */
+.btn-reservar {
+  display: inline-block;
+  padding: 0.65rem 1.2rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-verde-ruta);
+  color: var(--color-blanco);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+.btn-reservar:hover {
+  background-color: var(--color-azul-noche);
+  color: var(--color-blanco);
+}
+
+.btn-reservar:focus-visible,
+.btn-reservar:focus {
+  outline: 3px solid var(--color-naranja-pedal);
+  outline-offset: 2px;
+}
+
+.btn-reservar:active {
+  background-color: var(--color-gris-asfalto);
+  color: var(--color-blanco);
+}
+
+/* Campos de formulario: foco visible y accesible */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--color-naranja-pedal);
+  outline-offset: 2px;
+  border-color: var(--color-azul-noche);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-azul-noche) 18%, transparent);
+}
