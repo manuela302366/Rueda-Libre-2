@@ -226,3 +226,15 @@ MiniReto 10 - Paso 2 (Diagnóstico de especificidad en DevTools)
 - **Escritorio (~1280 px):** encabezado en una sola fila con extremos opuestos y pie en tres bloques alineados por arriba.
 - **Anchos intermedios / tablet (~768 px):** el menú envuelve sin desbordarse y los bloques del pie conservan su separación.
 - **Móvil (~360 px y prueba extrema a 209 px):** el menú baja en vertical sin romperse y el pie pasa a columna manteniendo legible el horario encima del botón de WhatsApp. 
+
+## MiniReto 2 · La flota en cuadrícula (CSS Grid + Flexbox)
+
+### Conteo de columnas en DevTools (modo dispositivo)
+- **1280 px:** 4 columnas (4 tarjetas en la primera fila, 3 en la segunda).
+- **900 px:** 3 columnas (el séptimo modelo, Tándem, se reacomoda en una nueva fila sin tocar el CSS).
+- **500 px:** 1 columna (apilamiento vertical sin desborde horizontal).
+
+### Ajustes aplicados y observaciones
+- Cuadrícula con `display: grid`, `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))` y `gap: 1.5rem`, más `min-width: 0` en los hijos directos para evitar desbordes.
+- Tarjetas (`.bici`) en columna con Flexbox (`flex-direction: column`, `gap: 0.5rem`) y `margin-top: auto` en `.bici a` para alinear el enlace «Reservar» al fondo.
+- Imágenes con `aspect-ratio: 16 / 10` y `object-fit: contain` (con fondo blanco y leve `padding`) para ver completas Urbana Plegable, Montaña Trail e Infantil sin recortes.

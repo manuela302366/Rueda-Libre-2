@@ -307,4 +307,63 @@ footer,
     padding: 1.5rem 1rem 6.5rem;
   }
 }
+
+
+
+/* MiniReto 2: Flota en cuadrícula adaptable (CSS Grid) */
+/* Cuadrícula principal del catálogo: organiza las tarjetas en filas y columnas */
+.flota {
+  display: grid; /* Activa CSS Grid (layout en dos dimensiones) */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Columnas automáticas de mín. 250px que reparten el espacio sobrante */
+  gap: 1.5rem; /* Separa filas y columnas de forma pareja sin usar márgenes en los bordes */
+}
+
+.flota > * {
+  min-width: 0;
+}
+
+.bici {
+  display: flex; /* Activa Flexbox dentro de la tarjeta */
+  flex-direction: column;  /* Apila imagen, textos y enlace en vertical */
+  gap: 0.5rem;
+  background: var(--color-blanco, #ffffff);
+  border-radius: 12px;
+  padding: 1rem;
+  overflow: hidden; /* Recorta limpia cualquier desborde dentro de la tarjeta */
+}
+
+/* Mismo alto y encuadre para todas las fotos sin deformarlas */
+.bici img {
+  display: block;  /* Elimina el espacio extra inferior típico de imágenes en línea */
+  width: 100%;    /* Ocupa el 100% del ancho disponible de la tarjeta */
+  height: auto;   /* Mantiene la proporción natural al escalar */
+  aspect-ratio: 16 / 10;  /* Unifica el alto visual del marco en todas las tarjetas */
+  object-fit: contain;  /* Muestra toda la bicicleta sin cortar ruedas ni manubrios */
+  background-color: #ffffff; /* Rellena los espacios laterales/superiores si la foto no llena el marco */
+  padding: 0.25rem; /* Pequeño respiro entre la bicicleta y el borde del marco */
+  border-radius: 8px;
+}
+
+/* Título y párrafos de la tarjeta: limpia márgenes heredados del navegador */
+.bici h3,
+.bici p {
+  margin: 0; /* Evita sumas de espacio impredecibles junto a gap */
+}
+
+/* Precio por hora: destaca el valor con color de marca y peso fuerte */
+.precio {
+  color: var(--color-verde-ruta, #1e7a4f); /* Verde de ruta (o respaldo si falta la variable) */
+  font-weight: 700; /* Negrita para facilitar el escaneo del precio */
+}
+
+/* Enlace/botón "Reservar": anclado al fondo de la tarjeta */
+.bici a {
+  margin-top: auto; /* Absorbe el espacio sobrante y empuja el botón hasta la base */
+  align-self: flex-start; /* Evita que se estire a todo el ancho; deja el tamaño de su texto */
+  background: var(--color-naranja-pedal, #f39a2b); /* Color principal del llamado a la acción */
+  color: var(--color-azul-noche, #14213d); /* Alto contraste para el texto del botón */
+  padding: 0.5rem 1rem; /* Relleno cómodo para tocar o hacer clic */
+  border-radius: 999px; /* Forma de píldora/redondeada */
+  text-decoration: none; /* Quita el subrayado por defecto del enlace */
+  font-weight: 600; /* Seminegrita para que resalte como botón */
 }
