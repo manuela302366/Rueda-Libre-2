@@ -196,6 +196,33 @@ MiniReto 10 - Paso 2 (Diagnóstico de especificidad en DevTools)
 - **Con `box-sizing: content-box` (prueba en Styles):** contenido `444 × 602.438 px`, `padding: 24px`, `border: 1px`, `margin-bottom: 24px`.
 - **Observación:** en esta prueba no hubo cambio numérico visible porque el `<article>` no tiene un `width` fijo declarado (hereda/calcula el ancho disponible del contenedor). Con un ancho fijo, `content-box` sumaría `padding` y `border` por fuera del ancho base.
 
-### Decisiones y pendientes
-- Se dejó las tarjetas en una columna por ahora (pendiente pasar a 3 columnas en escritorio y 1 en móvil en Semana 2 con Flexbox/Grid y media queries).
-- **Commit / Push:** pendiente o realizado para cerrar MiniReto 11 antes de iniciar MiniReto 12.
+
+
+## Cierre de la semana — Rueda Libre v1.0 (MiniRetos 1–12)
+
+### Resumen por bloques
+- **MiniRetos 1–4 (Estructura y navegación):** base del repositorio, `index.html`, `paginas/tarifas.html` y `paginas/reservas.html` con tablas, rutas relativas y menú común.
+- **MiniRetos 5–8 (Semántica, validación y accesibilidad):** regiones semánticas, formulario con `fieldset`/`label`, validación nativa, foco con teclado y publicación inicial (`v0.2`).
+- **MiniRetos 9–12 (Identidad, box model, posicionamiento y v1.0):** hoja externa `css/styles.css` con variables y Google Fonts, estados `:hover`/`:focus-visible`, box model (`border-box`, `rem`, `vh`, `%`), etiqueta `.badge-nuevo`, enlace fijo de WhatsApp (`.whatsapp-fijo`) con colchón en `footer`, limpieza de duplicados y cierre de `v1.0`.
+
+### Decisiones, pruebas y mediciones
+- **Limpieza CSS:** se eliminó un bloque roto/duplicado en `#menu a`, se agruparon propiedades compartidas y se organizó `css/styles.css` por secciones comentadas.
+- **DevTools (Network y Computed):** en `index.html`, `tarifas.html` y `reservas.html` cargaron en `200` las imágenes, fuentes y hojas de estilo; quedó registrado únicamente un `404` menor en `favicon.ico` en `index.html`.
+- **Navegación y scroll:** se verificó que el enlace de WhatsApp abra en otra pestaña, sea enfocable con teclado y no tape el contenido del `footer`.
+
+### Mejoras para la Semana 2
+- Adaptar el diseño a móvil, tablet y escritorio con Flexbox, Grid y media queries.
+- Evaluar la versión con Bootstrap / Tailwind CSS según los entregables del trayecto.
+- Agregar un `favicon.ico` para eliminar el `404` menor en la consola.
+
+## MiniReto 1 -semana 2· Encabezado, menú y pie flexibles (Flexbox)
+
+### Cambios realizados en `css/styles.css` y HTML
+- **Encabezado (`.encabezado` / `header`):** distribuido con `display: flex`, `justify-content: space-between`, `align-items: center`, `flex-wrap: wrap` y `gap: 1rem` para dejar la marca a un lado y el menú al otro, centrados verticalmente.
+- **Menú (`#menu`):** se eliminó `display: inline-block` y `margin-right` de `#menu li` / `#menu li:last-child`; ahora usa `display: flex`, `flex-wrap: wrap` y `gap: 1.5rem`. Se corrigió la coma sobrante en `#menu a:focus-visible`.
+- **Pie de página (`.pie` / `footer`):** unificado en las tres páginas (`index.html`, `tarifas.html` y `reservas.html`) en tres bloques en fila (marca, contacto y horario) con `align-items: flex-start`, `gap: 1.5rem` y colchón inferior para evitar que `.whatsapp-fijo` tape el texto.
+
+### Pruebas al estrechar la ventana (DevTools)
+- **Escritorio (~1280 px):** encabezado en una sola fila con extremos opuestos y pie en tres bloques alineados por arriba.
+- **Anchos intermedios / tablet (~768 px):** el menú envuelve sin desbordarse y los bloques del pie conservan su separación.
+- **Móvil (~360 px y prueba extrema a 209 px):** el menú baja en vertical sin romperse y el pie pasa a columna manteniendo legible el horario encima del botón de WhatsApp. 

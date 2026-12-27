@@ -70,6 +70,25 @@ main {
   margin-bottom: var(--espacio-sm);
 }
 
+/* Etiqueta "Nuevo" anclada arriba a la derecha sin mover el contenido */
+#servicios article.tarjeta-destacada {
+  position: relative;
+}
+
+.badge-nuevo {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--color-verde-ruta);
+  color: var(--color-blanco);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+
+
 
 /* Tablas de tarifas y recorridos */
 /* Ocupa todo el ancho disponible, une bordes dobles y separa de otros bloques */
@@ -160,26 +179,13 @@ form input[type="submit"] {
    ========================================================================== */
 
 #menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-
-#menu li {
-  display: inline-block;
-  margin-right: var(--espacio-md);
-}
-
-#menu li:last-child {
-  margin-right: 0;
-}
-
-/* Enlaces del menú */
-#menu a {
-  color: var(--color-gris-asfalto);
-  ...
-}
-
 
 /* Enlaces del menú */
 #menu a {
@@ -188,6 +194,8 @@ form input[type="submit"] {
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
 }
+
+
 
 #menu a.activo {
   color: var(--color-verde-ruta);
@@ -200,12 +208,23 @@ form input[type="submit"] {
   text-decoration: underline;
 }
 
-#menu a:focus-visible,
-#menu a:focus {
+#menu a:focus-visible {
   outline: 2px solid var(--color-naranja-pedal);
   outline-offset: 2px;
   color: var(--color-azul-noche);
 }
+
+header,
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+
+
 
 /* Botón CTA para enlaces de reserva */
 .btn-reservar {
@@ -246,4 +265,46 @@ textarea:focus {
   outline-offset: 2px;
   border-color: var(--color-azul-noche);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-azul-noche) 18%, transparent);
+}
+
+/* Enlace fijo de WhatsApp (MiniReto 12 · Paso 2) */
+.whatsapp-fijo {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 50;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  background-color: var(--color-verde-ruta);
+  color: var(--color-blanco);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.whatsapp-fijo:hover {
+  filter: brightness(0.95);
+}
+
+.whatsapp-fijo:focus-visible {
+  outline: 3px solid var(--color-gris-asfalto);
+  outline-offset: 3px;
+}
+
+footer,
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 3rem;        /* Más separación respecto al contenido de arriba */
+  padding: 1.5rem 9.5rem 6.5rem 1.5rem; /* Aire a la derecha para WhatsApp en escritorio */
+}
+
+@media (max-width: 767px) {
+  footer,
+  .pie {
+    padding: 1.5rem 1rem 6.5rem;
+  }
+}
 }
