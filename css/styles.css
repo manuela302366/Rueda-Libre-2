@@ -290,23 +290,6 @@ textarea:focus {
   outline-offset: 3px;
 }
 
-footer,
-.pie {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 3rem;        /* Más separación respecto al contenido de arriba */
-  padding: 1.5rem 9.5rem 6.5rem 1.5rem; /* Aire a la derecha para WhatsApp en escritorio */
-}
-
-@media (max-width: 767px) {
-  footer,
-  .pie {
-    padding: 1.5rem 1rem 6.5rem;
-  }
-}
 
 
 
@@ -366,4 +349,154 @@ footer,
   border-radius: 999px; /* Forma de píldora/redondeada */
   text-decoration: none; /* Quita el subrayado por defecto del enlace */
   font-weight: 600; /* Seminegrita para que resalte como botón */
+}
+
+/* MiniReto 3 · Instrucción 1: portada en 2 columnas con Grid y fr */
+.portada {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.portada > * {
+  min-width: 0;
+}
+
+.portada img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+
+/* MiniReto 3 · Instrucción 2 */
+/* MiniReto 3 · Instrucción 2: sección de rutas y espacio respecto al título */
+.rutas {
+  margin-top: 2.5rem; /* Separa esta sección de "Nuestra flota" */
+}
+
+.rutas h2 {
+  margin-top: 0; /* Evita margen superior extra pegado al borde de la sección */
+  margin-bottom: 1rem; /* Deja aire entre el título y las tarjetas */
+}
+
+/* Galería "Nuestras rutas": 3 columnas iguales en escritorio usando CSS Grid */
+.galeria-rutas {
+  display: grid; /* Activa Grid (layout en dos dimensiones) */
+  grid-template-columns: repeat(3, 1fr); /* Crea 3 columnas del mismo ancho con fr */
+  gap: 1.5rem; /* Separa filas y columnas sin usar márgenes en los bordes */
+}
+
+/* Hijos directos de la galería: seguro anti-desborde */
+.galeria-rutas > * {
+  min-width: 0; /* Permite que el contenido se encoja si es largo */
+}
+
+/* Cada tarjeta de ruta: organiza foto, nombre y nivel en vertical */
+.ruta-card {
+  display: flex; /* Activa Flexbox dentro de la tarjeta */
+  flex-direction: column; /* Apila imagen, título y nivel uno debajo del otro */
+  gap: 0.5rem; /* Separa los elementos internos de forma uniforme */
+  background: var(--color-blanco, #ffffff); /* Fondo claro (o variable de marca si existe) */
+  border-radius: 12px; /* Esquinas redondeadas coherentes con .bici */
+  padding: 1rem; /* Aire interior entre el borde y el contenido */
+  overflow: hidden; /* Recorta cualquier desborde dentro de las esquinas */
+}
+
+/* Foto de cada ruta: fluida y con proporción uniforme */
+.ruta-card img {
+  display: block; /* Quita el espacio extra inferior de imágenes en línea */
+  width: 100%; /* Ocupa el ancho disponible de la tarjeta */
+  aspect-ratio: 16 / 10; /* Unifica el alto de las tres fotos */
+  object-fit: cover; /* Llena el marco sin deformar la imagen */
+  border-radius: 8px; /* Redondea suavemente las esquinas de la foto */
+}
+
+/* Nombre y nivel de la ruta: limpia márgenes por defecto */
+.ruta-card h3,
+.ruta-card .nivel {
+  margin: 0; /* Evita sumas de espacio impredecibles junto a gap */
+}
+
+.ruta-card .nivel {
+  color: var(--color-verde-ruta, #1e7a4f); /* Resalta el nivel con el verde de marca */
+  font-weight: 600; /* Seminegrita para facilitar la lectura */
+}
+
+
+/* ... bloque de rutas (Paso 2) ... */
+.ruta-card .nivel {
+  color: var(--color-verde-ruta, #1e7a4f);
+  font-weight: 600;
+}
+
+/* AQUÍ: MiniReto 3 · Paso 3 (proporción 2:1 en reservas) */
+.reservas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.reservas-layout > * {
+  min-width: 0;
+}
+
+#contacto-reservas {
+  background: var(--color-blanco, #ffffff);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+/* Asegura que los fieldset no se comporten como flex/grid por accidente */
+fieldset {
+  display: block;
+}
+
+/* MiniReto 3 · Paso 4: dos campos cortos en la misma fila (Grid 2 columnas) */
+.fila-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.fila-campos .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  justify-content: space-between; /* Alinea inputs aunque un label tenga 2 líneas */
+}
+
+/* Evita que el correo largo rompa la tarjeta lateral en anchos intermedios */
+#contacto-reservas {
+  overflow-wrap: anywhere;
+}
+
+
+footer,
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 3rem;        /* Más separación respecto al contenido de arriba */
+  padding: 1.5rem 9.5rem 6.5rem 1.5rem; /* Aire a la derecha para WhatsApp en escritorio */
+}
+
+
+/* Responsive unificado hasta 767px (evita duplicar media queries) */
+@media (max-width: 767px) {
+  .fila-campos {
+    grid-template-columns: 1fr;
+  }
+
+  footer,
+  .pie {
+    padding: 1.5rem 1rem 6.5rem;
+  }
 }

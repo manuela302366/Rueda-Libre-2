@@ -238,3 +238,13 @@ MiniReto 10 - Paso 2 (Diagnóstico de especificidad en DevTools)
 - Cuadrícula con `display: grid`, `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))` y `gap: 1.5rem`, más `min-width: 0` en los hijos directos para evitar desbordes.
 - Tarjetas (`.bici`) en columna con Flexbox (`flex-direction: column`, `gap: 0.5rem`) y `margin-top: auto` en `.bici a` para alinear el enlace «Reservar» al fondo.
 - Imágenes con `aspect-ratio: 16 / 10` y `object-fit: contain` (con fondo blanco y leve `padding`) para ver completas Urbana Plegable, Montaña Trail e Infantil sin recortes.
+
+
+### Bitácora · MiniReto 3 (Rueda Libre)
+
+- **Portada (inicio)** — **Grid** (`display: grid`, `grid-template-columns` con `fr`, `gap`, `align-items`): organiza dos columnas en proporción con `fr` y centra verticalmente el texto frente a la foto.
+- **Galería «Nuestras rutas»** — **Grid** (`display: grid`, `grid-template-columns` con `repeat()` / `fr`, `gap`): distribuye tres tarjetas en una fila adaptable; el interior de cada tarjeta se apoya en Flexbox.
+- **Reservas (2:1)** — **Grid** (`display: grid`, `grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)`, `gap`, `align-items: start`): reparte formulario (2/3) y contacto (1/3) evitando desbordes.
+- **Fila del formulario** — **Grid** (`display: grid`, `grid-template-columns: repeat(2, minmax(0, 1fr))`, `gap`, más `min-width: 0` en `.campo`): coloca documento y celular en una fila simétrica y salta a 1 columna en `< 768px`.
+- **Encabezado** — **Flexbox** (`display: flex`, `justify-content: space-between`, `align-items: center`, `flex-wrap: wrap`, `gap`): barra en 1D que separa marca y menú y permite envolver enlaces.
+- **Pie de página** — **Flexbox** (`display: flex`, `justify-content: space-between`, `align-items: flex-start`, `flex-wrap: wrap`, `gap`): alinea los tres bloques informativos en fila por arriba y se adapta al bajar el ancho.
