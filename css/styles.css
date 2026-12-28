@@ -102,9 +102,10 @@ table {
 /* Relleno cómodo, borde fino de 1px (único uso de px) y alineación legible */
 th,
 td {
-  padding: var(--espacio-sm);
+  padding: 0.45rem 0.4rem;
   border: 1px solid var(--color-gris-asfalto);
   text-align: left;
+  
 }
 
 /* Cabecera con color de marca y alto contraste para distinguir columnas */
@@ -214,16 +215,15 @@ form input[type="submit"] {
   color: var(--color-azul-noche);
 }
 
+
+
 header,
 .encabezado {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem;
 }
-
-
 
 
 /* Botón CTA para enlaces de reserva */
@@ -354,9 +354,11 @@ textarea:focus {
 /* MiniReto 3 · Instrucción 1: portada en 2 columnas con Grid y fr */
 .portada {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
+  min-height: 75vh;
+  padding-block: var(--espacio-md);
 }
 
 .portada > * {
@@ -385,7 +387,7 @@ textarea:focus {
 /* Galería "Nuestras rutas": 3 columnas iguales en escritorio usando CSS Grid */
 .galeria-rutas {
   display: grid; /* Activa Grid (layout en dos dimensiones) */
-  grid-template-columns: repeat(3, 1fr); /* Crea 3 columnas del mismo ancho con fr */
+  grid-template-columns: 1fr; /* Crea 3 columnas del mismo ancho con fr */
   gap: 1.5rem; /* Separa filas y columnas sin usar márgenes en los bordes */
 }
 
@@ -498,5 +500,96 @@ footer,
   footer,
   .pie {
     padding: 1.5rem 1rem 6.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  header,
+  .encabezado {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+
+@media (min-width: 1200px) {
+  .portada {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: var(--espacio-lg);
+  }
+}
+
+
+/* Tablet y escritorio (desde 768px): 3 columnas */
+@media (min-width: 768px) {
+  .galeria-rutas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Contener desbordes de tablas y títulos largos en móvil */
+main,
+section {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main,
+section {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+caption {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  padding-bottom: 0.4rem;
+}
+
+th,
+td {
+  font-size: 0.65rem;
+  padding: 0.25rem 0.28rem;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  main,
+  section {
+    overflow-x: visible;
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    max-width: none;
+    overflow-x: visible;
+  }
+
+  caption {
+    display: table-caption;
+    padding-bottom: 0.5rem;
+  }
+
+  th,
+  td {
+    font-size: 1rem;
+    padding: var(--espacio-sm);
+    overflow-wrap: normal;
   }
 }

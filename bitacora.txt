@@ -248,3 +248,30 @@ MiniReto 10 - Paso 2 (Diagnóstico de especificidad en DevTools)
 - **Fila del formulario** — **Grid** (`display: grid`, `grid-template-columns: repeat(2, minmax(0, 1fr))`, `gap`, más `min-width: 0` en `.campo`): coloca documento y celular en una fila simétrica y salta a 1 columna en `< 768px`.
 - **Encabezado** — **Flexbox** (`display: flex`, `justify-content: space-between`, `align-items: center`, `flex-wrap: wrap`, `gap`): barra en 1D que separa marca y menú y permite envolver enlaces.
 - **Pie de página** — **Flexbox** (`display: flex`, `justify-content: space-between`, `align-items: flex-start`, `flex-wrap: wrap`, `gap`): alinea los tres bloques informativos en fila por arriba y se adapta al bajar el ancho.
+
+
+# Bitácora —minireto 4-semana 2- Rueda Libre v1.5 (Mobile-First)
+
+## 1. Comportamiento del encabezado y el pie
+- **Móvil (base / 360 px):** el nombre del negocio queda arriba y el menú debajo, centrado; el pie apila o envuelve sus bloques con `flex-wrap: wrap` y `gap`.
+- **Tablet y escritorio (desde 768 px y 1280 px):** se recupera la distribución horizontal del MiniReto 1 con Flexbox (`justify-content: space-between`, `align-items: center` en encabezado y `align-items: flex-start` en el pie).
+
+## 2. Columnas de la flota por ancho
+- **Móvil (360 px):** 1 columna para facilitar lectura sin desbordes.
+- **Tablet (768 px) y escritorio (1280 px):** cuadrícula adaptable con CSS Grid (`repeat(auto-fit, minmax(250px, 1fr))` o breakpoints `min-width`) y tarjetas internas en columna con Flexbox para fijar el botón de acción al final.
+
+## 3. Decisiones Flexbox vs. Grid
+- **Grid:** layout general de secciones y catálogo/flota (distribución en dos dimensiones).
+- **Flexbox:** alineación interna de barras de navegación, bloques del pie y contenido vertical de cada tarjeta.
+- **Enfoque mobile-first:** estilos base sin media queries para móvil y `@media (min-width: 768px)` / `@media (min-width: 1200px)` solo donde el contenido lo exige.
+
+## 4. Problemas responsive encontrados y cómo se resolvieron (DevTools)
+1. **Galería de rutas / tarjetas en pantallas medianas y grandes:** se revisó que las reglas dentro de `@media (min-width: 768px)` no quedaran anuladas por llaves mal cerradas o reglas duplicadas posteriores, manteniendo 1 columna en móvil y columnas múltiples en pantallas amplias.
+2. **Desborde de la tabla de «Recorridos guiados» en `paginas/tarifas.html` (móvil):** la tabla de 5 columnas empujaba el borde derecho a ~350–360 px. Se ajustaron `font-size` y `padding` en `th`/`td`, se habilitó `overflow-x: auto` / `min-width: 0` en el contenedor/tabla y se limpiaron bloques repetidos al final de `styles.css`.
+3. **Título (`caption`) y celdas largas en ancho reducido:** se aplicó `white-space: normal` y `overflow-wrap` controlado en móvil, devolviendo `table` y espaciados de `var(--espacio-sm)` desde `768px`.
+
+## 5. Verificación (DevTools, GitHub Pages y celular)
+- **360 px:** sin scroll horizontal; lectura en 1 columna y tabla de recorridos contenida.
+- **768 px:** encabezado y secciones pasan a su distribución de tablet.
+- **1280 px:** layout completo sin recortes.
+- **Producción:** publicada en GitHub Pages y probada en celular real
