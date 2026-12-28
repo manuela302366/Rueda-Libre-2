@@ -274,4 +274,31 @@ MiniReto 10 - Paso 2 (Diagnóstico de especificidad en DevTools)
 - **360 px:** sin scroll horizontal; lectura en 1 columna y tabla de recorridos contenida.
 - **768 px:** encabezado y secciones pasan a su distribución de tablet.
 - **1280 px:** layout completo sin recortes.
-- **Producción:** publicada en GitHub Pages y probada en celular real
+- **Producción:** publicada en GitHub Pages https://manuela302366.github.io/Rueda-Libre-2/ y probada en celular real
+
+============================================================
+MINIRETO 5: La flota en Bootstrap (primera comparación)
+Archivo: pruebas/catalogo-bootstrap.html
+============================================================
+
+1. TIEMPO INVERTIDO
+- Versión con CSS propio (v1.5): 1 hora y 30 minutos (90 min)
+- Versión con Bootstrap 5.3 (grilla): 35 minutos
+
+2. CÓDIGO DE DISTRIBUCIÓN (CSS propio vs. clases de Bootstrap)
+- Líneas de CSS de distribución en styles.css (v1.5): 28 líneas
+  (display: grid, grid-template-columns, gap, media queries de la flota)
+- Líneas de CSS propio usadas en pruebas/catalogo-bootstrap.html: 0 líneas
+- Clases de grilla y utilidades de Bootstrap usadas:
+  container, py-4, mb-4, row, g-4, col-12, col-sm-6, col-lg-4, col-xl-3,
+  d-flex, flex-column, h-100, mt-auto, img-fluid, w-100, object-fit-contain, bg-white, rounded
+
+3. ¿QUÉ ME DIO BOOTSTRAP SIN ESFUERZO?
+- Sistema responsive mobile-first ya resuelto (1 columna en celular, 2 desde sm, 3 desde lg y 4 desde xl) sin escribir media queries.
+- Espaciado uniforme entre columnas y filas (gutters) solo con g-4.
+- Alineación rápida de tarjetas, imágenes y enlaces "Reservar" usando utilidades flex (d-flex, flex-column, h-100, mt-auto) y object-fit-contain para que ninguna bicicleta quedara recortada.
+
+4. ¿QUÉ CONTROL PERDÍ (O QUÉ TUVE QUE AJUSTAR)?
+- Tuve que adaptarme a los breakpoints fijos de Bootstrap (sm, lg, xl) en lugar de elegir el ancho exacto en píxeles donde quería que cambiaran las columnas.
+- Las imágenes con distintas proporciones y fondos (como Gravel Aventura antes de quitarle el fondo) no se ven uniformes automáticamente solo con la grilla; fue necesario usar utilidades adicionales y ajustar el archivo de imagen.
+- El HTML quedó con más clases repetidas en cada tarjeta (col-12 col-sm-6 col-lg-4 col-xl-3).
