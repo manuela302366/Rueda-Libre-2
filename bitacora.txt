@@ -324,3 +324,8 @@ CINCO CLASES CONSULTADAS EN LA DOCUMENTACIÓN DE BOOTSTRAP 5.3:
 
 5. d-none d-md-block
    - Qué hace: Oculta un elemento en pantallas pequeñas (celulares) y lo vuelve visible en bloque a partir del breakpoint md (768 px o más).
+
+   ### Conflictos CSS vs. Bootstrap (sin !important) — MiniReto 7
+1. **Reset de box-sizing:** `styles.css` (`*, *::before, *::after`) sobrescribió a `_reboot.scss` de Bootstrap por orden de carga.
+2. **Bloques duplicados en `main, section`:** se detectó una regla tachada dentro del mismo `styles.css`; se limpia para evitar redundancia.
+3. **Identidad en `body`:** las variables `--fuente-texto`, `--color-azul-noche` y `--color-crema` tomaron precedencia sobre `--bs-body-*` sin usar `!important`.
