@@ -36,8 +36,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
-
-
 /* Tarjetas de servicios en inicio */
 /* Identidad de tarjetas de servicios sobre Bootstrap */
 #servicios article.card {
@@ -86,7 +84,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .marca-rueda {
   font-family: var(--fuente-titulos);
-  font-size: 2rem;
+  font-size: 1.65rem;
   color: var(--color-naranja-pedal); /* #f39a2b */
   line-height: 1.2;
 }
@@ -116,43 +114,10 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Botón CTA para enlaces de reserva */
 .btn.btn-reservar {
-  display: inline-block;
-  padding: 0.65rem 1.2rem;
   border-radius: 0.5rem;
   background-color: var(--color-verde-ruta);
   color: var(--color-blanco);
   font-weight: 600;
-  text-decoration: none;
-  border: 2px solid var(--color-verde-ruta);
-}
-
-.btn.btn-reservar:hover {
-  background-color: var(--color-azul-noche);
-  border-color: var(--color-azul-noche);
-  color: var(--color-blanco);
-}
-
-.btn.btn-reservar:focus-visible,
-.btn.btn-reservar:focus {
-  outline: 3px solid var(--color-naranja-pedal);
-  outline-offset: 2px;
-}
-
-.btn.btn-reservar:active {
-  background-color: var(--color-gris-asfalto);
-  border-color: var(--color-gris-asfalto);
-  color: var(--color-blanco);
-}
-
-/* Botón CTA para enlaces de reserva */
-.btn.btn-reservar {
-  display: inline-block;
-  padding: 0.65rem 1.2rem;
-  border-radius: 0.5rem;
-  background-color: var(--color-verde-ruta);
-  color: var(--color-blanco);
-  font-weight: 600;
-  text-decoration: none;
   border: 2px solid var(--color-verde-ruta);
 }
 
@@ -210,66 +175,17 @@ textarea:focus {
   outline-offset: 3px;
 }
 
-/* MiniReto 2: Flota en cuadrícula adaptable (CSS Grid) */
 /* Cuadrícula principal del catálogo: organiza las tarjetas en filas y columnas */
-
-
-.bici {
-  background: var(--color-blanco, #ffffff);
-  border-radius: 12px;
-  padding: 1rem;
-  overflow: hidden;
-}
-
-.bici img {
-  aspect-ratio: 16 / 10;
-  background-color: #ffffff;
-  padding: 0.25rem;
-  border-radius: 8px;
-}
-
-.bici h3,
-.bici p {
-  margin: 0;
-}
 
 .precio {
   color: var(--color-verde-ruta, #1e7a4f);
   font-weight: 700;
 }
 
-.bici a {
-  background: var(--color-naranja-pedal, #f39a2b);
-  color: var(--color-azul-noche, #14213d);
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-/* MiniReto 3 · Instrucción 2: sección de rutas y espacio respecto al título */
-.ruta-card {
-  background: var(--color-blanco, #ffffff);
-  border-radius: 12px;
-  padding: 1rem;
-  overflow: hidden;
-}
-
-.ruta-card img {
-  aspect-ratio: 16 / 10;
-  border-radius: 8px;
-}
-
-.ruta-card h3,
-.ruta-card .nivel {
-  margin: 0;
-}
-
-.ruta-card .nivel {
+/* MiniReto 3 · Instrucción 2: nivel de ruta en cards */
+.card-body .card-text.fw-semibold {
   color: var(--color-verde-ruta, #1e7a4f);
-  font-weight: 600;
 }
-
   /* Identidad y aire para WhatsApp en el footer */
 
 .pie {

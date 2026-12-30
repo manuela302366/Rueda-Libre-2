@@ -160,119 +160,208 @@
   </div>
 </section>
 
+
+
+<!-- CARRUSEL DE PROMOCIONES CON IMÁGENES (Instrucciones 3 y 4 minireto10) -->
+<section class="container my-5" aria-label="Promociones del mes">
+  <h2 class="text-center mb-4 fw-bold text-dark">Promociones del Mes</h2>
+
+  <div
+    id="carouselPromociones"
+    class="carousel slide shadow rounded-4 overflow-hidden"
+    data-bs-ride="carousel"
+  >
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselPromociones" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Promoción 1: Martes 2x1"></button>
+      <button type="button" data-bs-target="#carouselPromociones" data-bs-slide-to="1" aria-label="Promoción 2: 20 por ciento en eléctricas"></button>
+      <button type="button" data-bs-target="#carouselPromociones" data-bs-slide-to="2" aria-label="Promoción 3: Cumpleaños"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <!-- Promoción 1: Martes 2x1 -->
+      <div class="carousel-item active" data-bs-interval="4000">
+        <img
+          src="img/2x1.png"
+          class="d-block w-100"
+          alt="Promoción Martes 2x1 en bicicletas urbanas"
+          style="height: 350px; object-fit: cover; object-position: center 30%;"
+        />
+        <div class="carousel-caption  d-md-block bg-dark bg-opacity-50 rounded p-3">
+          <h3 class="fw-bold fs-3 text-white">Martes 2x1 en bicicletas urbanas</h3>
+          <p class="fs-6 mb-0 text-white">¡Ven con un acompañante y paga una sola tarifa todos los martes!</p>
+        </div>
+      </div>
+
+      <!-- Promoción 2: 20% en eléctricas -->
+      <div class="carousel-item" data-bs-interval="4000">
+        <img
+          src="img/bicicarrusel.jpg"
+          class="d-block w-100"
+          alt="Promoción 20 por ciento de descuento en bicicletas eléctricas de lunes a jueves"
+          style="height: 350px; object-fit: cover; object-position: center 40%;"
+        />
+        <div class="carousel-caption d-md-block bg-dark bg-opacity-50 rounded p-3">
+          <h3 class="fw-bold fs-3 text-warning">20 % de descuento en eléctricas</h3>
+          <p class="fs-6 mb-0 text-white">De lunes a jueves aprovecha tarifa reducida en todas nuestras bicis eléctricas.</p>
+        </div>
+      </div>
+
+      <!-- Promoción 3: Cumpleaños -->
+      <div class="carousel-item" data-bs-interval="4000">
+        <img
+          src="img/cumple.webp"
+          class="d-block w-100"
+          alt="Promoción recorrido guiado gratis si estás de cumpleaños"
+          style="height: 350px; object-fit: cover; object-position: center 30%;"
+        />
+        <div class="carousel-caption d-md-block bg-dark bg-opacity-50 rounded p-3">
+          <h3 class="fw-bold fs-3 text-white">¡Si cumples años, tu recorrido guiado es gratis!</h3>
+          <p class="fs-6 mb-0 text-white">Presenta tu documento de identidad en tienda el día de tu cumpleaños.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles con etiquetas de accesibilidad (Instrucción 4) -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselPromociones" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselPromociones" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Siguiente</span>
+    </button>
+  </div>
+</section>
+
+
+
+
+
 <section id="flota" class="py-4 py-lg-5" aria-labelledby="titulo-flota">
   <div class="container">
     <h2 id="titulo-flota" class="mb-4">Nuestra flota</h2>
     <div class="row g-4">
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-        <article class="bici d-flex flex-column h-100 bg-white p-3 rounded shadow-sm">
+        <article class="card h-100 bg-white rounded shadow-sm">
           <img
             src="../img/urbanaclasica.jpg"
             alt="Bicicleta Urbana Clásica"
-            class="img-fluid w-100 object-fit-contain rounded mb-3"
+            class="card-img-top img-fluid w-100 object-fit-contain rounded-top p-3"
             style="height: 180px;"
           />
-          <h3 class="h5 fw-bold">Urbana Clásica</h3>
-          <p class="text-body-secondary mb-2">Cómoda y liviana para las ciclorrutas.</p>
-          <p class="precio text-success fw-bold mt-auto mb-2">$10.000 / hora</p>
-         
-          <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100 mt-auto">Reservar</a>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 fw-bold">Urbana Clásica</h3>
+            <p class="card-text text-body-secondary mb-2">Cómoda y liviana para las ciclorrutas.</p>
+            <p class="precio text-success fw-bold mt-auto mb-2">$10.000 / hora</p>
+            <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100">Reservar</a>
+          </div>
         </article>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-        <article class="bici d-flex flex-column h-100 bg-white p-3 rounded shadow-sm">
+        <article class="card h-100 bg-white rounded shadow-sm">
           <img
             src="../img/urbanaplegable.jpg"
             alt="Bicicleta Urbana Plegable"
-            class="img-fluid w-100 object-fit-contain rounded mb-3"
+            class="card-img-top img-fluid w-100 object-fit-contain rounded-top p-3"
             style="height: 180px;"
           />
-          <h3 class="h5 fw-bold">Urbana Plegable</h3>
-          <p class="text-body-secondary mb-2">Se dobla en segundos; ideal para combinar con el metro.</p>
-          <p class="precio text-success fw-bold mt-auto mb-2">$12.000 / hora</p>
-           <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100 mt-auto">Reservar</a>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 fw-bold">Urbana Plegable</h3>
+            <p class="card-text text-body-secondary mb-2">Se dobla en segundos; ideal para combinar con el metro.</p>
+            <p class="precio text-success fw-bold mt-auto mb-2">$12.000 / hora</p>
+            <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100">Reservar</a>
+          </div>
         </article>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-        <article class="bici d-flex flex-column h-100 bg-white p-3 rounded shadow-sm">
+        <article class="card h-100 bg-white rounded shadow-sm">
           <img
             src="../img/montañatrail.webp"
             alt="Bicicleta Montaña Trail"
-            class="img-fluid w-100 object-fit-contain rounded mb-3"
+            class="card-img-top img-fluid w-100 object-fit-contain rounded-top p-3"
             style="height: 180px;"
           />
-          <h3 class="h5 fw-bold">Montaña Trail</h3>
-          <p class="text-body-secondary mb-2">Suspensión delantera y 21 cambios para las subidas.</p>
-          <p class="precio text-success fw-bold mt-auto mb-2">$15.000 / hora</p>
-        <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100 mt-auto">Reservar</a>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 fw-bold">Montaña Trail</h3>
+            <p class="card-text text-body-secondary mb-2">Suspensión delantera y 21 cambios para las subidas.</p>
+            <p class="precio text-success fw-bold mt-auto mb-2">$15.000 / hora</p>
+            <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100">Reservar</a>
+          </div>
         </article>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-        <article class="bici d-flex flex-column h-100 bg-white p-3 rounded shadow-sm">
+        <article class="card h-100 bg-white rounded shadow-sm">
           <img
             src="../img/bicicletagravel.png"
             alt="Bicicleta Gravel Aventura"
-            class="img-fluid w-100 object-fit-contain rounded mb-3"
+            class="card-img-top img-fluid w-100 object-fit-contain rounded-top p-3"
             style="height: 180px;"
           />
-          <h3 class="h5 fw-bold">Gravel Aventura</h3>
-          <p class="text-body-secondary mb-2">Para rutas mixtas de asfalto y destapado.</p>
-          <p class="precio text-success fw-bold mt-auto mb-2">$18.000 / hora</p>
-        <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100 mt-auto">Reservar</a>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 fw-bold">Gravel Aventura</h3>
+            <p class="card-text text-body-secondary mb-2">Para rutas mixtas de asfalto y destapado.</p>
+            <p class="precio text-success fw-bold mt-auto mb-2">$18.000 / hora</p>
+            <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100">Reservar</a>
+          </div>
         </article>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-        <article class="bici d-flex flex-column h-100 bg-white p-3 rounded shadow-sm">
+        <article class="card h-100 bg-white rounded shadow-sm">
           <img
             src="../img/electricaurbana.webp"
             alt="Bicicleta Eléctrica Urbana"
-            class="img-fluid w-100 object-fit-contain rounded mb-3"
+            class="card-img-top img-fluid w-100 object-fit-contain rounded-top p-3"
             style="height: 180px;"
           />
-          <h3 class="h5 fw-bold">Eléctrica Urbana</h3>
-          <p class="text-body-secondary mb-2">Asistencia eléctrica con 45 km de autonomía.</p>
-          <p class="precio text-success fw-bold mt-auto mb-2">$25.000 / hora</p>
-        <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100 mt-auto">Reservar</a>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 fw-bold">Eléctrica Urbana</h3>
+            <p class="card-text text-body-secondary mb-2">Asistencia eléctrica con 45 km de autonomía.</p>
+            <p class="precio text-success fw-bold mt-auto mb-2">$25.000 / hora</p>
+            <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100">Reservar</a>
+          </div>
         </article>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-        <article class="bici d-flex flex-column h-100 bg-white p-3 rounded shadow-sm">
+        <article class="card h-100 bg-white rounded shadow-sm">
           <img
             src="../img/infantil.webp"
             alt="Bicicleta Infantil"
-            class="img-fluid w-100 object-fit-contain rounded mb-3"
+            class="card-img-top img-fluid w-100 object-fit-contain rounded-top p-3"
             style="height: 180px;"
           />
-          <h3 class="h5 fw-bold">Infantil</h3>
-          <p class="text-body-secondary mb-2">Para niños de 6 a 10 años.</p>
-          <p class="precio text-success fw-bold mt-auto mb-2">$8.000 / hora</p>
-         <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100 mt-auto">Reservar</a>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 fw-bold">Infantil</h3>
+            <p class="card-text text-body-secondary mb-2">Para niños de 6 a 10 años.</p>
+            <p class="precio text-success fw-bold mt-auto mb-2">$8.000 / hora</p>
+            <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100">Reservar</a>
+          </div>
         </article>
       </div>
 
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-        <article class="bici d-flex flex-column h-100 bg-white p-3 rounded shadow-sm">
+        <article class="card h-100 bg-white rounded shadow-sm">
           <img
             src="../img/tandem.jpg"
             alt="Bicicleta Tándem"
-            class="img-fluid w-100 object-fit-contain rounded mb-3"
+            class="card-img-top img-fluid w-100 object-fit-contain rounded-top p-3"
             style="height: 180px;"
           />
-          <h3 class="h5 fw-bold">Tándem</h3>
-          <p class="text-body-secondary mb-2">Para dos personas; perfecta para pasear en pareja.</p>
-          <p class="precio text-success fw-bold mt-auto mb-2">$20.000 / hora</p>
-           <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100 mt-auto">Reservar</a>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 fw-bold">Tándem</h3>
+            <p class="card-text text-body-secondary mb-2">Para dos personas; perfecta para pasear en pareja.</p>
+            <p class="precio text-success fw-bold mt-auto mb-2">$20.000 / hora</p>
+            <a href="../paginas/reservas.html" class="btn btn-success btn-sm w-100">Reservar</a>
+          </div>
         </article>
       </div>
     </div>
-    </div>
-    
-</section>  
+  </div>
+</section>
 
 <section class="rutas py-4 py-lg-5" aria-label="Nuestras rutas">
   <div class="container">
@@ -280,38 +369,48 @@
 
     <div class="row g-4">
       <div class="col-12 col-md-6 col-lg-4">
-        <article class="ruta-card d-flex flex-column h-100">
+        <article class="card h-100 shadow-sm">
           <img
             src="img/rioyparques.avif"
             alt="Ruta por el centro de Medellín"
-            class="img-fluid w-100 rounded mb-3"
+            class="card-img-top object-fit-cover"
+            style="height: 200px;"
           />
-          <h3 class="h5 mb-2">Río y Parques</h3>
-          <p class="nivel mt-auto mb-0">Nivel: Inicial</p>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 mb-2">Río y Parques</h3>
+       <p class="card-text fw-semibold mt-auto mb-0">Nivel: Inicial</p>
+            
+          </div>
         </article>
       </div>
 
       <div class="col-12 col-md-6 col-lg-4">
-        <article class="ruta-card d-flex flex-column h-100">
+        <article class="card h-100 shadow-sm">
           <img
             src="img/saboresdebarrio.jpg"
             alt="Ruta por parques y miradores"
-            class="img-fluid w-100 rounded mb-3"
+            class="card-img-top object-fit-cover"
+            style="height: 200px;"
           />
-          <h3 class="h5 mb-2">Sabores de Barrio</h3>
-          <p class="nivel mt-auto mb-0">Nivel: Intermedio</p>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 mb-2">Sabores de Barrio</h3>
+            <p class="card-text fw-semibold mt-auto mb-0">Nivel: Intermedio</p>
+          </div>
         </article>
       </div>
 
       <div class="col-12 col-md-6 col-lg-4">
-        <article class="ruta-card d-flex flex-column h-100">
+        <article class="card h-100 shadow-sm">
           <img
             src="img/retopalmas.webp"
             alt="Ascenso en bicicleta por senderos"
-            class="img-fluid w-100 rounded mb-3"
+            class="card-img-top object-fit-cover"
+            style="height: 200px;"
           />
-          <h3 class="h5 mb-2">Reto Las Palmas</h3>
-          <p class="nivel mt-auto mb-0">Nivel: Avanzado</p>
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5 mb-2">Reto Las Palmas</h3>
+            <p class="card-text fw-semibold mt-auto mb-0">Nivel: Avanzado</p>
+          </div>
         </article>
       </div>
     </div>
