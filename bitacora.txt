@@ -329,3 +329,59 @@ CINCO CLASES CONSULTADAS EN LA DOCUMENTACIÓN DE BOOTSTRAP 5.3:
 1. **Reset de box-sizing:** `styles.css` (`*, *::before, *::after`) sobrescribió a `_reboot.scss` de Bootstrap por orden de carga.
 2. **Bloques duplicados en `main, section`:** se detectó una regla tachada dentro del mismo `styles.css`; se limpia para evitar redundancia.
 3. **Identidad en `body`:** las variables `--fuente-texto`, `--color-azul-noche` y `--color-crema` tomaron precedencia sobre `--bs-body-*` sin usar `!important`.
+
+## Comparativa final: Rueda Libre v1.5 (CSS propio) vs. v2.0-beta (Bootstrap 5)
+
+| Criterio | v1.5 (CSS propio) | v2.0-beta (Bootstrap 5) |
+| :--- | :--- | :--- |
+| Líneas en `css/styles.css` | ~320–420 líneas *(verificar en historial de GitHub)* | ~250–290 líneas *(verificar conteo actual)* |
+| Tiempo invertido | ~10–14 horas *(incluye pruebas de Grid, media queries y ajustes)* | ~5–7 horas *(incluye migración, depuración de cascada y pruebas)* |
+| Grillas y responsive | Reglas manuales, CSS Grid y media queries por breakpoint | `.container`, `.row`, `col-*`, `g-*` y utilidades (`py-*`, `mb-*`) |
+| Identidad visual | Definida desde cero en `styles.css` | Conservada en `styles.css` (paleta, tipografías, `.btn-reservar`, `.tabla-tarifas`) |
+| Validación y accesibilidad | Formularios y foco manuales | Validación nativa intacta + utilidades de espaciado y contraste |
+
+### Conflictos resueltos durante la migración
+* **Sintaxis en CSS:** corrección de una barra `/` suelta antes del bloque del footer que podía afectar la cascada.
+* **Desborde en columnas con tablas:** incorporación de `min-w-0` y revisión del comportamiento de `.table-responsive` en pantallas pequeñas.
+* **Alineación en inicio:** encapsulado de `#como-alquilar` y `#encuentranos` dentro de `.container` y `row g-4` para evitar que el texto quedara pegado al borde izquierdo.
+* **Espacio para el botón flotante:** ajuste del padding del footer para que `.whatsapp-fijo` no tape el contenido.
+
+### Ventajas observadas
+* Menos código repetido para distribuir columnas, márgenes y rellenos en móvil, tablet y escritorio.
+* Mayor velocidad para estructurar formularios (`row`, `col-md-6`, `form-control`, `form-select`) manteniendo las reglas nativas.
+* Base consistente para avanzar hacia el siguiente reto con la navbar colapsable de [Bootstrap](https://moodle.riwi.io/mod/assign/view.php?id=7909).
+
+### Desventajas y fricciones observadas
+* Al empezar desde cero, memorizar clases y entender la cascada entre Bootstrap y `styles.css` toma tiempo.
+* Las tablas con estilos propios y varias columnas (`.tabla-tarifas`) siguen exigiendo pruebas cuidadosas en anchos pequeños (como 360–367 px).
+* Revisar qué reglas borrar sin romper la identidad visual genera dudas al principio.
+
+### Conclusión
+Para un equipo que está aprendiendo y necesita iterar rápido, **Bootstrap 5 (v2.0-beta)** reduce de forma notable el tiempo de maquetación y el esfuerzo de mantener media queries manuales, siempre que se respete el orden de carga en la cascada. Aun así, **no reemplaza por completo el CSS propio**: conservar `styles.css` sigue siendo clave para proteger la identidad de marca (colores, tipografías, botones, estados de foco y ajustes finos en componentes heredados como las tablas).## Comparativa final: Rueda Libre v1.5 (CSS propio) vs. v2.0-beta (Bootstrap 5)
+
+| Criterio | v1.5 (CSS propio) | v2.0-beta (Bootstrap 5) |
+| :--- | :--- | :--- |
+| Líneas en `css/styles.css` | ~320–420 líneas | ~250–307 líneas *(verificar conteo actual)* |
+| Tiempo invertido | ~10–14 horas *(incluye pruebas de Grid, media queries y ajustes)* | ~5–7 horas *(incluye migración, depuración de cascada y pruebas)* |
+| Grillas y responsive | Reglas manuales, CSS Grid y media queries por breakpoint | `.container`, `.row`, `col-*`, `g-*` y utilidades (`py-*`, `mb-*`) |
+| Identidad visual | Definida desde cero en `styles.css` | Conservada en `styles.css` (paleta, tipografías, `.btn-reservar`, `.tabla-tarifas`) |
+| Validación y accesibilidad | Formularios y foco manuales | Validación nativa intacta + utilidades de espaciado y contraste |
+
+### Conflictos resueltos durante la migración
+* **Sintaxis en CSS:** corrección de una barra `/` suelta antes del bloque del footer que podía afectar la cascada.
+* **Desborde en columnas con tablas:** incorporación de `min-w-0` y revisión del comportamiento de `.table-responsive` en pantallas pequeñas.
+* **Alineación en inicio:** encapsulado de `#como-alquilar` y `#encuentranos` dentro de `.container` y `row g-4` para evitar que el texto quedara pegado al borde izquierdo.
+* **Espacio para el botón flotante:** ajuste del padding del footer para que `.whatsapp-fijo` no tape el contenido.
+
+### Ventajas observadas
+* Menos código repetido para distribuir columnas, márgenes y rellenos en móvil, tablet y escritorio.
+* Mayor velocidad para estructurar formularios (`row`, `col-md-6`, `form-control`, `form-select`) manteniendo las reglas nativas.
+* Base consistente para avanzar hacia el siguiente reto con la navbar colapsable de [Bootstrap].
+
+### Desventajas y fricciones observadas
+* Al empezar desde cero, memorizar clases y entender la cascada entre Bootstrap y `styles.css` toma tiempo.
+* Las tablas con estilos propios y varias columnas (`.tabla-tarifas`) siguen exigiendo pruebas cuidadosas en anchos pequeños (como 360–367 px).
+* Revisar qué reglas borrar sin romper la identidad visual genera dudas al principio.
+
+### Conclusión
+Para un equipo que está aprendiendo y necesita iterar rápido, **Bootstrap 5 (v2.0-beta)** reduce de forma notable el tiempo de maquetación y el esfuerzo de mantener media queries manuales, siempre que se respete el orden de carga en la cascada. Aun así, **no reemplaza por completo el CSS propio**: conservar `styles.css` sigue siendo clave para proteger la identidad de marca (colores, tipografías, botones, estados de foco y ajustes finos en componentes heredados como las tablas).

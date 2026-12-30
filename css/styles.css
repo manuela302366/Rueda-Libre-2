@@ -17,14 +17,12 @@
   --espacio-lg: 3rem;
 }
 
-
 /* Modelo de caja predecible para todo el sitio */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
+} */
 
 body {
   font-family: var(--fuente-texto);
@@ -38,33 +36,29 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
-/* Contenedor principal centrado */
-main {
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: var(--espacio-md);
-}
-   
 
 
 /* Tarjetas de servicios en inicio */
-#servicios article {
+/* Identidad de tarjetas de servicios sobre Bootstrap */
+#servicios article.card {
   background-color: var(--color-blanco);
-  padding: var(--espacio-md);
   border: 1px solid var(--color-gris-asfalto);
   border-radius: 0.75rem;
-  margin-bottom: var(--espacio-md);
+  overflow: hidden;
 }
 
-#servicios article img {
+#servicios article.card .card-img-top {
   display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0.5rem;
-  margin-bottom: var(--espacio-sm);
+  width: calc(100% - 2rem);
+  height: 200px;
+  margin: 1rem auto 0;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  object-fit: contain;
 }
-
-/* Etiqueta "Nuevo" anclada arriba a la derecha sin mover el contenido */
 #servicios article.tarjeta-destacada {
   position: relative;
 }
@@ -73,6 +67,7 @@ main {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
+  z-index: 2;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
   background-color: var(--color-verde-ruta);
@@ -82,146 +77,47 @@ main {
 }
 
 
-/* TODO (MiniReto 8): conservar mientras tarifas.html no migre a Bootstrap */
-
-/* Tablas de tarifas y recorridos */
-/* Ocupa todo el ancho disponible, une bordes dobles y separa de otros bloques */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--color-blanco);
-  margin-block: var(--espacio-md);
-}
-
-/* Relleno cómodo, borde fino de 1px (único uso de px) y alineación legible */
-th,
-td {
-  padding: 0.45rem 0.4rem;
-  border: 1px solid var(--color-gris-asfalto);
-  text-align: left;
-  
-}
-
-/* Cabecera con color de marca y alto contraste para distinguir columnas */
-thead th {
-  background-color: var(--color-azul-noche);
-  color: var(--color-blanco);
-  font-family: var(--fuente-titulos);
-}
-
-/* Filas alternas suaves para no perder la vista al leer precios de izquierda a derecha */
-tbody tr:nth-child(even) {
-  background-color: var(--color-crema);
-}
-/* TODO (MiniReto 8): conservar mientras reservas.html no migre a Bootstrap */
-
-/* ==========================================================================
-   PASO 5 · FORMULARIO (paginas/reservas.html)
-   Objetivo: etiquetas arriba, campos a todo el ancho, grupos separados y botón cómodo.
-   ========================================================================== */
-
-/* Separa cada fieldset/bloque del formulario usando la escala en rem */
-fieldset {
-  border: 1px solid var(--color-gris-asfalto);
-  border-radius: 0.5rem;
-  padding: var(--espacio-md);
-  margin-bottom: var(--espacio-md);
-}
-
-/* Cada etiqueta se ubica sobre su campo y toma aire inferior */
-form label {
-  display: block;
-  font-weight: 600;
-  margin-top: var(--espacio-sm);
-  margin-bottom: 0.35rem;
-}
-
-/* Campos de texto, fecha, selección y área ocupan todo el ancho disponible */
-form input:not([type="radio"]):not([type="checkbox"]),
-form select,
-form textarea {
-  display: block;
-  width: 100%;
-  padding: var(--espacio-sm);
-  border: 1px solid var(--color-gris-asfalto);
-  border-radius: 0.4rem;
-  background-color: var(--color-blanco);
-}
-
-/* Evita que radio buttons o checkboxes se estiren al 100% */
-form input[type="radio"],
-form input[type="checkbox"] {
-  width: auto;
-  margin-right: 0.35rem;
-}
-
-/* Botón de envío con relleno generoso y separación superior */
-form button[type="submit"],
-form input[type="submit"] {
-  margin-top: var(--espacio-md);
-  padding: var(--espacio-sm) var(--espacio-md);
-  border: 1px solid var(--color-verde-ruta);
-  border-radius: 0.5rem;
-  background-color: var(--color-verde-ruta);
-  color: var(--color-blanco);
-  font-weight: 600;
-  cursor: pointer;
-}
-
 
 /* ==========================================================================
    PASO 6 · MENÚ EN FILA (header / nav en las tres páginas)
    ========================================================================== */
 
-#menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+
+/* ===== Header compartido (Rueda Libre) ===== */
+.encabezado-rueda {
+  background-color: var(--color-azul-noche); /* #14213d */
 }
 
-/* Enlaces del menú */
+.marca-rueda {
+  font-family: var(--fuente-titulos);
+  color: var(--color-naranja-pedal); /* #f39a2b */
+}
+
 #menu a {
-  color: var(--color-gris-asfalto);
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
 }
 
-
-
 #menu a.activo {
-  color: var(--color-verde-ruta);
+  color: var(--color-verde-ruta); /* #1e7a4f */
   font-weight: 600;
 }
 
-/* Estados claros para mouse y teclado */
 #menu a:hover {
-  color: var(--color-azul-noche);
+  color: var(--color-blanco);
   text-decoration: underline;
 }
 
 #menu a:focus-visible {
   outline: 2px solid var(--color-naranja-pedal);
   outline-offset: 2px;
-  color: var(--color-azul-noche);
+  color: var(--color-blanco);
 }
-
-
-
-header,
-.encabezado {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-}
-
 
 /* Botón CTA para enlaces de reserva */
-.btn-reservar {
+.btn.btn-reservar {
   display: inline-block;
   padding: 0.65rem 1.2rem;
   border-radius: 0.5rem;
@@ -229,22 +125,24 @@ header,
   color: var(--color-blanco);
   font-weight: 600;
   text-decoration: none;
-  border: 2px solid transparent;
+  border: 2px solid var(--color-verde-ruta);
 }
 
-.btn-reservar:hover {
+.btn.btn-reservar:hover {
   background-color: var(--color-azul-noche);
+  border-color: var(--color-azul-noche);
   color: var(--color-blanco);
 }
 
-.btn-reservar:focus-visible,
-.btn-reservar:focus {
+.btn.btn-reservar:focus-visible,
+.btn.btn-reservar:focus {
   outline: 3px solid var(--color-naranja-pedal);
   outline-offset: 2px;
 }
 
-.btn-reservar:active {
+.btn.btn-reservar:active {
   background-color: var(--color-gris-asfalto);
+  border-color: var(--color-gris-asfalto);
   color: var(--color-blanco);
 }
 
@@ -284,9 +182,6 @@ textarea:focus {
   outline-offset: 3px;
 }
 
-
-
-
 /* MiniReto 2: Flota en cuadrícula adaptable (CSS Grid) */
 /* Cuadrícula principal del catálogo: organiza las tarjetas en filas y columnas */
 
@@ -324,7 +219,6 @@ textarea:focus {
   font-weight: 600;
 }
 
-
 /* MiniReto 3 · Instrucción 2: sección de rutas y espacio respecto al título */
 .ruta-card {
   background: var(--color-blanco, #ffffff);
@@ -348,142 +242,66 @@ textarea:focus {
   font-weight: 600;
 }
 
+  /* Identidad y aire para WhatsApp en el footer */
 
-/* AQUÍ: MiniReto 3 · Paso 3 (proporción 2:1 en reservas) */
-.reservas-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 2rem;
-  align-items: start;
-}
-
-.reservas-layout > * {
-  min-width: 0;
-}
-
-#contacto-reservas {
-  background: var(--color-blanco, #ffffff);
-  border-radius: 12px;
-  padding: 1.25rem;
-}
-
-/* Asegura que los fieldset no se comporten como flex/grid por accidente */
-fieldset {
-  display: block;
-}
-
-/* MiniReto 3 · Paso 4: dos campos cortos en la misma fila (Grid 2 columnas) */
-.fila-campos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  align-items: start;
-}
-
-.fila-campos .campo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-width: 0;
-  justify-content: space-between; /* Alinea inputs aunque un label tenga 2 líneas */
-}
-
-/* Evita que el correo largo rompa la tarjeta lateral en anchos intermedios */
-#contacto-reservas {
-  overflow-wrap: anywhere;
-}
-
-
-footer,
 .pie {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 3rem;        /* Más separación respecto al contenido de arriba */
-  padding: 1.5rem 9.5rem 6.5rem 1.5rem; /* Aire a la derecha para WhatsApp en escritorio */
+  padding-bottom: 6.5rem;
 }
 
-/* TODO (MiniReto 8): conservar mientras reservas.html no migre a Bootstrap */
-/* Responsive unificado hasta 767px (evita duplicar media queries) */
-@media (max-width: 767px) {
-  .fila-campos {
-    grid-template-columns: 1fr;
-  }
-
-  footer,
+@media (min-width: 768px) {
   .pie {
-    padding: 1.5rem 1rem 6.5rem;
+    padding-right: 9.5rem;
   }
 }
 
-@media (min-width: 768px) {
-  header,
-  .encabezado {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-}
-
-
-/* Contener desbordes de tablas y títulos largos en móvil */
-main,
-section {
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: clip;
-}
-
-table {
-  display: block;
+/* Identidad de tablas de Semana 1 (compatible con .table-responsive de Bootstrap) */
+.tabla-tarifas {
   width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  box-sizing: border-box;
+  border-collapse: collapse;
+  background-color: var(--color-blanco);
+  color: var(--color-azul-noche);
 }
 
-caption {
-  display: block;
+.tabla-tarifas caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.tabla-tarifas thead th {
+  background-color: var(--color-azul-noche);
+  color: var(--color-blanco);
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #0d1629;
+  text-align: left;
+}
+
+.tabla-tarifas tbody th,
+.tabla-tarifas tbody td {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-gris-asfalto);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.tabla-tarifas tbody tr:nth-child(even) {
+  background-color: var(--color-crema);
+}
+
+/* Ajuste responsive dentro del contenedor de Bootstrap */
+.table-responsive .tabla-tarifas {
   width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  white-space: normal;
-  padding-bottom: 0.4rem;
+  min-width: 0;
 }
 
-th,
-td {
-  font-size: 0.65rem;
-  padding: 0.25rem 0.28rem;
-  overflow-wrap: anywhere;
-}
-/* TODO (MiniReto 8): conservar mientras tarifas.html no migre a Bootstrap (evita desborde en tablas) */
-@media (min-width: 768px) {
-  main,
-  section {
-    overflow-x: visible;
-  }
-
-  table {
-    display: table;
-    width: 100%;
-    max-width: none;
-    overflow-x: visible;
-  }
-
-  caption {
-    display: table-caption;
-    padding-bottom: 0.5rem;
-  }
-
-  th,
-  td {
-    font-size: 1rem;
-    padding: var(--espacio-sm);
-    overflow-wrap: normal;
+@media (max-width: 575.98px) {
+  .table-responsive .tabla-tarifas th,
+  .table-responsive .tabla-tarifas td {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.85rem;
+    white-space: normal;
   }
 }
-
