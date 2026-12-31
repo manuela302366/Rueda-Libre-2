@@ -22,7 +22,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
-} */
+} 
 
 body {
   font-family: var(--fuente-texto);
@@ -153,11 +153,15 @@ textarea:focus {
 }
 
 /* Enlace fijo de WhatsApp (MiniReto 12 · Paso 2) */
+/* Enlace fijo de WhatsApp */
 .whatsapp-fijo {
   position: fixed;
   right: 1.25rem;
   bottom: 1.25rem;
-  z-index: 50;
+  z-index: 1030;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   padding: 0.7rem 1.15rem;
   border-radius: 999px;
   background-color: var(--color-verde-ruta);
@@ -168,6 +172,7 @@ textarea:focus {
 
 .whatsapp-fijo:hover {
   filter: brightness(0.95);
+  color: var(--color-blanco);
 }
 
 .whatsapp-fijo:focus-visible {
@@ -175,6 +180,49 @@ textarea:focus {
   outline-offset: 3px;
 }
 
+/* Footer con identidad azul noche y aire para el botón fijo */
+.pie {
+  background-color: var(--color-azul-noche, #0f1b2d);
+  color: var(--color-blanco);
+  padding-bottom: 6.5rem;
+}
+
+.pie a {
+  color: var(--color-blanco);
+}
+
+.pie a:hover,
+.pie a:focus-visible {
+  color: var(--color-naranja-pedal, #f49b24);
+}
+
+/* Tablet y móvil: botón circular y margen derecho en el footer */
+@media (max-width: 991.98px) {
+  .whatsapp-fijo {
+    right: 1rem;
+    bottom: 1rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .whatsapp-fijo span {
+    display: none;
+  }
+
+  .pie {
+    padding-bottom: 5.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .pie {
+    padding-right: 2rem;
+  }
+}
 /* Cuadrícula principal del catálogo: organiza las tarjetas en filas y columnas */
 
 .precio {
@@ -186,17 +234,7 @@ textarea:focus {
 .card-body .card-text.fw-semibold {
   color: var(--color-verde-ruta, #1e7a4f);
 }
-  /* Identidad y aire para WhatsApp en el footer */
 
-.pie {
-  padding-bottom: 6.5rem;
-}
-
-@media (min-width: 768px) {
-  .pie {
-    padding-right: 9.5rem;
-  }
-}
 
 /* Identidad de tablas de Semana 1 (compatible con .table-responsive de Bootstrap) */
 .tabla-tarifas {
@@ -248,4 +286,60 @@ textarea:focus {
     font-size: 0.85rem;
     white-space: normal;
   }
+}
+
+/* Identidad de Rueda Libre sobre Bootstrap*/
+
+:root {
+  --bs-primary: var(--color-verde-ruta);
+  --bs-primary-rgb: 30, 122, 79;
+  --bs-body-font-family: var(--fuente-texto);
+  --bs-link-color: var(--color-verde-ruta);
+  --bs-link-hover-color: #17623f;
+  --bs-border-radius: 0.5rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-verde-ruta);
+  --bs-btn-border-color: var(--color-verde-ruta);
+  --bs-btn-color: var(--color-blanco);
+  --bs-btn-hover-bg: #17623f;
+  --bs-btn-hover-border-color: #17623f;
+  --bs-btn-active-bg: #124d31;
+  --bs-btn-active-border-color: #124d31;
+}
+
+.btn-pedal {
+  --bs-btn-bg: var(--color-naranja-pedal);
+  --bs-btn-border-color: var(--color-naranja-pedal);
+  --bs-btn-color: var(--color-azul-noche);
+  --bs-btn-hover-bg: #d9821c;
+  --bs-btn-hover-border-color: #d9821c;
+  --bs-btn-hover-color: var(--color-azul-noche);
+  --bs-btn-active-bg: #b86b12;
+  --bs-btn-active-border-color: #b86b12;
+  --bs-btn-active-color: var(--color-blanco);
+}
+/* MiniReto 12 · Paso 3: Clases propias complementarias */
+.portada-rueda {
+  background: linear-gradient(135deg, rgba(20, 33, 61, 0.85), rgba(30, 122, 79, 0.85));
+  color: var(--color-blanco);
+  border-radius: var(--bs-border-radius);
+}
+
+.titulo-seccion-rueda {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  color: var(--color-azul-noche);
+  border-left: 4px solid var(--color-naranja-pedal);
+  padding-left: 0.75rem;
+}
+
+.pie-rueda {
+  background-color: var(--color-azul-noche);
+  color: var(--color-crema);
+}
+
+.pie-rueda a {
+  color: var(--color-crema);
 }
