@@ -385,3 +385,50 @@ Para un equipo que está aprendiendo y necesita iterar rápido, **Bootstrap 5 (v
 
 ### Conclusión
 Para un equipo que está aprendiendo y necesita iterar rápido, **Bootstrap 5 (v2.0-beta)** reduce de forma notable el tiempo de maquetación y el esfuerzo de mantener media queries manuales, siempre que se respete el orden de carga en la cascada. Aun así, **no reemplaza por completo el CSS propio**: conservar `styles.css` sigue siendo clave para proteger la identidad de marca (colores, tipografías, botones, estados de foco y ajustes finos en componentes heredados como las tablas).
+
+# Cierre de semana · Rueda Libre (v2.0)
+
+## Resumen de cambios
+- **Arquitectura híbrida:** convivencia de Bootstrap con `css/styles.css` cargado después, usando variables `--bs-*` / `--bs-btn-*` y clases propias (`.pie`, `.whatsapp-fijo`, etc.) sin depender de `!important`.
+- **Accesibilidad e íconos:** uso de Bootstrap Icons con `aria-hidden="true"` / `aria-label`, estados `:focus-visible` visibles y revisión de contraste.
+- **Pruebas responsive (360px, 768px y escritorio):**
+  - Eliminación de reglas duplicadas de `.pie` y media queries en `css/styles.css`.
+  - Ajuste del `footer` en azul noche coherente con el header y `min-w-0` / `text-break` para evitar colisiones entre correo y horario.
+  - Botón `.whatsapp-fijo` circular en pantallas pequeñas/tablet para no cubrir el horario.
+
+## Evidencias
+- Capturas «antes y después» en `img/capturas/` (por ejemplo: `img/capturas/antes-v2.png` y `img/capturas/despues-v2.png`).
+- Repositorio: `https://github.com/manuela302366/Rueda-Libre-2` (tag `v2.0` actualizado).
+- Sitio publicado en GitHub Pages: *(pega aquí tu URL pública verificada con Ctrl + F5)*.
+
+
+# Bitácora de cierre · Semana Bootstrap (Rueda Libre v2.0)
+
+## Resumen de la semana
+Durante esta semana integré los 12 MiniRetos sobre el mismo proyecto multipágina (**Rueda Libre**): partí de la estructura base en CSS propio (Flexbox, Grid, layout en dos dimensiones y enfoque mobile-first en v1.5), migré a la grilla y utilidades de Bootstrap (v2.0-beta), añadí componentes interactivos (navbar colapsable, cards, carrusel, validación visual, alerta cerrable y modal) y cerré con la identidad de marca en **v2.0**.
+
+## Comparativas clave
+- **CSS propio (v1.5) vs. Bootstrap (v2.0-beta):** el CSS propio dio control fino inicial sobre layout y media queries, mientras que Bootstrap aceleró la grilla (`container > row > col`), la alineación de cards y los componentes interactivos con atributos `data-bs-*`.
+- **Estilos por defecto vs. identidad de marca (v2.0):** sobrescribir variables `--bs-*` y `--bs-btn-*` en `css/styles.css` (cargado después de Bootstrap), junto con clases propias complementarias y Bootstrap Icons, evitó el aspecto genérico sin modificar el framework ni usar `!important`.
+
+## Conflictos resueltos
+- **Cascada y duplicados en `css/styles.css`:** se eliminaron reglas repetidas de `.pie` y media queries, manteniendo el bundle de Bootstrap una sola vez y respetando el orden de carga.
+- **Colisión en el footer a 770px:** se aplicaron `min-w-0` y `text-break` para evitar que el correo invadiera la columna de horario, y se unificó el fondo azul noche coherente con el header.
+- **Botón flotante de WhatsApp en móvil y tablet (360px / 768px):** se ajustó a formato circular con aire inferior en `.pie` para que no cubriera el horario.
+- **Verificación de red y Git:** se revisaron los avisos en DevTools (`favicon.ico` y caché de fuentes) y se alineó el tag `v2.0` con el commit final tras guardar los cambios pendientes.
+
+## Pruebas realizadas
+- **Tres anchos:** revisión en vista responsive (~360px, ~768px y escritorio) sin desbordamiento horizontal ni solapamientos en el footer.
+- **Teclado y accesibilidad:** navegación con `Tab`, cierre de modal con `Esc`, estados `:focus-visible`, `aria-hidden="true"` en íconos decorativos y `aria-label` en controles sin texto visible.
+- **Contraste:** validación visual de textos, enlaces y botones (incluido `mailto:` sobre fondo oscuro) para mantener legibilidad.
+
+## Evidencias y publicación
+- **Capturas «antes y después»:** guardadas en `img/capturas/`
+- **Repositorio y versión:** `https://github.com/manuela302366/Rueda-Libre-2` con tag `v2.0`.
+- **GitHub Pages:** *(https://manuela302366.github.io/Rueda-Libre-2/)*.
+### Antes de personalizar
+![Inicio sin estilos](img/antes.png)
+![Formulario de reservas sin personalizar](img/antes1.png)
+
+### Después de personalizar (v2.0)
+![Rueda Libre v2.0 personalizada](img/despues.png)
