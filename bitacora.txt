@@ -432,3 +432,21 @@ Durante esta semana integré los 12 MiniRetos sobre el mismo proyecto multipági
 
 ### Después de personalizar (v2.0)
 ![Rueda Libre v2.0 personalizada](img/despues.png)
+
+
+=== BITÁCORA - RUEDA LIBRE JS v0.1 ===
+Fecha: 2026-12-31
+Rama: feature/rl-js-setup (base: main / tag v2.0 actualizado)
+
+
+1. Qué se agregó / modificó:
+   - Se creó la carpeta js/ y el archivo js/main.js con las 9 tarifas de alquiler declaradas como constantes (sin usar var), alineadas con la tabla del cliente (Urbana: 10000/30000/50000; Montaña: 15000/45000/70000; Eléctrica: 25000/70000/110000).
+   - Se añadió console.table(tarifas) y el cálculo de cotización de ejemplo (2 bicicletas eléctricas por medio día = $140.000) usando template literals.
+   - Se enlazó main.js con defer en el <head> de index.html (js/main.js), paginas/tarifas.html (../js/main.js) y paginas/reservas.html (../js/main.js).
+
+2. Cómo se probó:
+   - Se abrieron las vistas con Live Server y se comprobó en DevTools -> Network que main.js respondiera 200 OK sin errores 404, además de revisar la salida en Console.
+   - Se ejecutó `node js/main.js` en PowerShell para validar el mensaje inicial, la tabla de tarifas y el resultado de $140.000.
+
+3. Estado / verificación:
+   - Sin uso de var, rutas relativas verificadas en las tres páginas y cotización de ejemplo validada.
