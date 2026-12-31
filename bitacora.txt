@@ -450,3 +450,33 @@ Rama: feature/rl-js-setup (base: main / tag v2.0 actualizado)
 
 3. Estado / verificación:
    - Sin uso de var, rutas relativas verificadas en las tres páginas y cotización de ejemplo validada.
+
+
+   ============================================================
+BITÁCORA — RUEDA LIBRE (JS v0.2)
+Rama: feature/rl-cotizador-condicionales
+Archivo: js/main.js
+Ejecución: paginas/tarifas.html (Live Server)
+============================================================
+
+Qué se agregó hoy:
+- Cotizador interactivo con menú repetitivo usando do...while y salida con "salir" o cancelar.
+- Normalización de entradas de texto (trim, toLowerCase, sin tildes) y validación con Number.isNaN, enteros >= 1 y días válidos (alert + console.warn sin romper el ciclo).
+- Selección de tarifas (3 tipos x 3 planes) mediante switch anidado.
+- Reglas de promoción:
+  * Martes 2x1 en bicicletas urbanas (Math.ceil(cantidad / 2)).
+  * 20% de descuento en bicicletas eléctricas de lunes a jueves.
+  * Pregunta informativa de cumpleaños (recorrido guiado gratis, sin alterar el cálculo del alquiler).
+- Salida doble (alert y consola) con subtotal, descuento aplicado y total.
+
+Cómo se probó:
+1. Se abrió paginas/tarifas.html con Live Server y se verificó que no hubiera errores de consola.
+2. Caso 1 (2x1 martes urbanas): martes + 3 urbanas por 1 hora -> Subtotal $30.000, descuento $10.000, Total $20.000.
+3. Caso 2 (eléctricas lun-jue): miércoles + 1 eléctrica día completo -> Subtotal $110.000, descuento $22.000, Total $88.000.
+4. Caso 3 (entrada inválida): día o cantidad inválida -> mostró aviso y console.warn sin detener el menú.
+5. Cierre: se escribió "salir" para terminar el ciclo limpiamente.
+
+Evidencia / Capturas:
+- img/prueba1.png: Prueba en paginas/tarifas.html (flujo / cotización).
+- img/prueba2.png: Prueba en paginas/tarifas.html (2x1 martes urbanas: Subtotal $30.000, Descuento -$10.000, Total $20.000).
+- img/prueba3.png: Prueba en paginas/tarifas.html (validación de entrada inválida sin detener el menú).
